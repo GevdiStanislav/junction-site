@@ -4,427 +4,332 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="img/logo.png">
-<title>Junction Agency</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Junction Agency — сайти, креативи й реклама, що приводять клієнтів.">
+<title>Junction Agency — сайти, креативи й реклама, що приводять клієнтів</title>
+<meta name="description" content="Junction Agency — сайти, креативи й реклама в Meta, що приводять клієнтів. Безкоштовний розбір вашого Instagram, сайту й реклами.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Layout: one dark violet world. Bold Russo One headlines on the left, the brand's 3D crossing on the right;
-   sections alternate deep violet and a saturated purple band; green is reserved for results, numbers and the main action. */
-:root {
-  --bg: #0e0620;          /* deep violet night */
-  --bg-2: #160a30;        /* raised panels */
-  --violet: #6a1fb0;      /* brand purple */
-  --indigo: #4b0082;      /* brand indigo */
-  --lilac: #b996ff;       /* soft accent text */
-  --green: #2fe39a;       /* results, numbers, main CTA */
-  --ink: #f5f0ff;         /* main text */
-  --muted: #bcaedc;       /* secondary text */
-  --line: rgba(185, 150, 255, .16);
-  --font-display: "Russo One", "Arial Black", Impact, system-ui, sans-serif;
-  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --r: 18px;
-  color-scheme: dark;
+/* Light, calm, premium: warm paper background, ink text, one violet and one green accent.
+   Headlines in Manrope ExtraBold; the key word sits on a Russo One "chip", same as the Instagram posts. */
+:root{
+  --bg:#f6f4f0; --paper:#ffffff; --ink:#150d26; --muted:#5e5671; --line:#e5e0e9;
+  --violet:#6a1fb0; --violet-2:#4b0082; --mint:#52c98f; --mint-ink:#0f3d27;
+  --display:"Russo One","Arial Black",sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --r:22px; color-scheme:light;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 500 16px/1.6 var(--font-body);
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: .005em; }
-h2 { font-size: clamp(30px, 4.6vw, 52px); }
-h3 { font-size: 20px; line-height: 1.2; }
-p { margin: 0; }
-.wrap { width: 100%; max-width: 1180px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-section { padding-block: clamp(64px, 9vw, 120px); }
-.eyebrow { font: 700 12px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
-.sec-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 44px; }
-.sec-head p { color: var(--muted); font-size: 18px; max-width: 62ch; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
-
-/* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
-  border-radius: 999px; font: 800 16px/1 var(--font-body); text-decoration: none; border: 0; cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.btn-main { background: var(--green); color: #07130e; box-shadow: 0 10px 40px -10px rgba(47,227,154,.7); }
-.btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -10px rgba(47,227,154,.85); }
-.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
-.btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--lilac); }
-.btn .arr { transition: transform .2s ease; }
-.btn:hover .arr { transform: translateX(4px); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+::selection{background:var(--mint);color:var(--ink)}
 
 /* header */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(14,6,32,.78);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
-.brand img { width: 38px; height: 38px; border-radius: 10px; }
-.brand b { font: 400 18px/1 var(--font-display); display: block; }
-.brand small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.3; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.top nav { margin-left: auto; display: flex; gap: 22px; align-items: center; }
-.top nav a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14.5px; }
-.top nav a:hover { color: var(--ink); }
-.top nav a.btn-main, .top nav a.btn-main:hover { color: #07130e; }
-.top .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
-@media (max-width: 960px) { .top nav a:not(.btn) { display: none; } }
-.top .short { display: none; }
-@media (max-width: 520px) { .top .long { display: none; } .top .short { display: inline; } .brand small { display: none; } .top .btn { padding: 0 14px; font-size: 13.5px; } }
+.top{position:sticky;top:0;z-index:50;background:rgba(246,244,240,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{font-family:var(--display);font-size:24px;text-decoration:none;letter-spacing:.3px}
+.brand i{font-style:normal;color:var(--violet)}
+.top nav{display:flex;align-items:center;gap:28px}
+.top nav a:not(.btn){text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s}
+.top nav a:not(.btn):hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.btn:hover{background:var(--violet);border-color:var(--violet)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.small{padding:10px 18px;font-size:14px}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* type */
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(44px,7.4vw,96px);line-height:1.02}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.08}
+h3{font-size:22px;line-height:1.25}
+.chip{display:inline-block;font-family:var(--display);font-weight:400;letter-spacing:0;background:var(--mint);color:var(--ink);padding:.02em .28em .1em;border-radius:.22em;line-height:1.1}
+.chip.v{background:var(--violet);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--violet)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:600px}
+section{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--muted);margin:0;max-width:460px;justify-self:end}
 
 /* hero */
-.hero { position: relative; padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 80px); overflow: hidden; }
-.hero::after { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
-  background: radial-gradient(closest-side, rgba(106,31,176,.55), rgba(106,31,176,0)); pointer-events: none; z-index: 0; }
-.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: center; }
-.hero-text { display: grid; gap: 24px; min-width: 0; }
-.hero h1 { font-size: clamp(42px, 6.6vw, 84px); line-height: 1.02; }
-.hero h1 em { font-style: normal; color: var(--green); }
-.hero .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 54ch; }
-.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .note { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 8px; }
-.hero .note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-.stage { position: relative; aspect-ratio: 1 / 1; max-width: 100%; min-width: 0; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.node-label { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); pointer-events: none; white-space: nowrap;
-  font: 700 13px/1 var(--font-body); letter-spacing: .04em; padding: 8px 12px; border-radius: 999px;
-  background: rgba(22,10,48,.82); border: 1px solid var(--line); color: var(--ink); }
-.node-label i { font-style: normal; color: var(--green); margin-right: 6px; }
-.stage-fallback { position: absolute; inset: 12%; background: url("img/logo.png") center / contain no-repeat; border-radius: 30px; opacity: .9; }
-.stage.ready .stage-fallback { display: none; }
-@media (max-width: 860px) {
-  .hero .wrap { grid-template-columns: 1fr; }
-  .stage { order: -1; max-width: 460px; width: 100%; margin: 0 auto; aspect-ratio: 5 / 4; }
-}
+.hero{padding:90px 0 70px;position:relative;overflow:hidden}
+.hero .rot{display:inline-grid;vertical-align:bottom}
+.hero .rot span{grid-area:1/1;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.hero .rot span:not(.on){opacity:0;transform:translateY(40%)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:60px;align-items:end;margin-top:44px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative}
+.offer .tag{position:absolute;top:-14px;left:26px;background:var(--mint);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
+.offer h3{font-size:24px;margin-bottom:14px}
+.offer ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;color:var(--muted)}
+.offer li{display:flex;gap:12px}
+.offer li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23150d26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.trail{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
 
-/* ticker */
-.ticker { border-block: 1px solid var(--line); overflow: hidden; padding-block: 18px; background: var(--bg-2); }
-.ticker-row { display: flex; gap: 40px; width: max-content; animation: tick 32s linear infinite; }
-.ticker span { font: 400 clamp(20px, 2.6vw, 30px)/1 var(--font-display); color: var(--ink); white-space: nowrap; display: flex; align-items: center; gap: 40px; }
-.ticker span::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
-.ticker span:nth-child(even) { color: var(--lilac); }
-@keyframes tick { to { transform: translateX(-50%); } }
+/* pains strip */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pain{padding:34px 30px 34px 0}
+.pain+.pain{padding-left:30px;border-left:1px solid var(--line)}
+.pain q{display:block;font-weight:800;font-size:20px;quotes:"«" "»";margin-bottom:8px}
+.pain p{margin:0;color:var(--muted);font-size:15px}
 
-/* pains */
-.pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.pain { padding: 28px; border-radius: var(--r); background: var(--bg-2); border: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
-.pain q { font: 400 22px/1.2 var(--font-display); quotes: "«" "»"; }
-.pain p { color: var(--muted); }
-@media (max-width: 760px) { .pains { grid-template-columns: 1fr; } }
-.pains-answer { margin-top: 28px; font-size: 19px; max-width: 70ch; }
-.pains-answer b { color: var(--green); }
+/* services: numbered rows that open */
+.svc-list{border-top:1px solid var(--ink)}
+.svc{border-bottom:1px solid var(--line)}
+.svc button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:28px 0;cursor:pointer}
+.svc button:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:8px}
+.svc .n{font-family:var(--display);color:var(--violet);font-size:18px}
+.svc .t{font-weight:800;font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.svc button:hover .t{transform:translateX(10px)}
+.svc .pm{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:background .2s,transform .35s}
+.svc .pm svg{transition:transform .35s}
+.svc.open .pm{background:var(--ink);color:#fff}
+.svc.open .pm svg{transform:rotate(45deg)}
+.svc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.svc.open .body{grid-template-rows:1fr}
+.svc .body>div{overflow:hidden}
+.svc .inner{display:grid;grid-template-columns:70px 1fr auto;gap:20px;padding:0 0 30px}
+.svc .inner p{margin:0;color:var(--muted);max-width:560px;font-size:18px}
+.svc .tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start;justify-content:flex-end;max-width:360px}
+.svc .tags span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
 
-/* services: one band of saturated purple */
-.band { background: linear-gradient(160deg, var(--violet) 0%, var(--indigo) 100%); }
-.band .eyebrow { color: #c9ffe6; }
-.band .sec-head p { color: #e6d9ff; }
-.services { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.svc { grid-column: span 2; background: rgba(14,6,32,.32); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r); padding: 26px;
-  display: grid; gap: 12px; align-content: start; transition: transform .25s ease, background .25s ease; }
-.svc:hover { transform: translateY(-4px); background: rgba(14,6,32,.5); }
-.svc:nth-child(4), .svc:nth-child(5) { grid-column: span 3; }
-.svc .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(47,227,154,.16); color: var(--green); }
-.svc p { color: #e6d9ff; }
-.svc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.svc li { font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
-@media (max-width: 900px) { .services { grid-template-columns: 1fr 1fr; } .svc, .svc:nth-child(4), .svc:nth-child(5) { grid-column: span 1; } .svc:last-child { grid-column: 1 / -1; } }
-@media (max-width: 560px) { .services { grid-template-columns: 1fr; } .svc:last-child { grid-column: auto; } }
+/* prices */
+.prices{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.price{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:24px;align-items:center;padding:26px 32px;border-bottom:1px solid var(--line);transition:background .2s}
+.price:hover{background:#faf8fc}
+.price h3{font-size:20px}
+.price p{margin:0;color:var(--muted);font-size:15px}
+.price .sum{font-family:var(--display);font-size:24px;white-space:nowrap;text-align:right}
+.price .sum small{display:block;font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted)}
+.price.hot{background:var(--ink);color:#fff;border-bottom:0}
+.price.hot p,.price.hot .sum small{color:#cfc6e3}
+.price.hot .sum{color:var(--mint)}
+.badge{display:inline-block;margin-left:8px;background:var(--mint);color:var(--ink);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;vertical-align:middle}
+.price-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.price-rules div{padding:22px 24px;border-radius:var(--r);border:1px dashed #cfc7d8;color:var(--muted);font-size:15px}
+.price-rules b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
-/* who */
-.who { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
-.who article { border-radius: var(--r); padding: 28px; border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
-.who article:first-child { background: radial-gradient(120% 120% at 0% 0%, rgba(47,227,154,.18), transparent 60%), var(--bg-2); border-color: rgba(47,227,154,.35); }
-.who .tag { justify-self: start; font-size: 12px; font-weight: 800; color: #07130e; background: var(--green); padding: 4px 10px; border-radius: 999px; }
-.who p { color: var(--muted); }
-@media (max-width: 860px) { .who { grid-template-columns: 1fr; } }
+/* lead form */
+.lead-sec{background:var(--ink);color:#fff;border-radius:36px;margin:0 16px;padding:100px 0}
+.lead-sec .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.lead-sec .eyebrow{color:#cfc6e3}
+.lead-sec .eyebrow::before{background:var(--mint)}
+.lead-sec .side p{color:#cfc6e3;font-size:18px}
+.gets{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.gets li{display:flex;gap:14px;font-weight:700}
+.gets li span{flex:none;font-family:var(--display);color:var(--mint)}
+form{display:grid;gap:16px;background:#1f1633;border-radius:28px;padding:32px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font-size:14px;font-weight:700;color:#e8e2f4}
+.opt{color:#9d92b8;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;background:#2a2042;border:1.5px solid #3a2f55;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,background .2s;width:100%}
+input::placeholder,textarea::placeholder{color:#8a7fa6}
+input:focus,select:focus,textarea:focus{border-color:var(--mint);background:#30254b}
+textarea{min-height:96px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc6e3' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
+form .btn{justify-content:center;background:var(--mint);border-color:var(--mint);color:var(--ink);padding:18px}
+form .btn:hover{background:#fff;border-color:#fff}
+.consent{margin:0;font-size:13px;color:#9d92b8}
+.consent a{color:#cfc6e3}
+.form-msg{margin:0;font-weight:700;min-height:1em}
+.form-msg.ok{color:var(--mint)}
+.form-msg.err{color:#ff9bb0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:40px}
+.calc .budget{font-family:var(--display);font-size:clamp(40px,5vw,64px);line-height:1;margin:14px 0 24px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;border:0;padding:0;height:28px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--violet) var(--p,30%),var(--line) var(--p,30%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--violet)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);border:5px solid var(--mint);margin-top:-11px;cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:5px solid var(--mint);cursor:grab}
+input[type=range]:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:8px}
+.calc small{color:var(--muted);display:block;margin-top:18px;font-size:13px}
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:16px}
+.fstep .lab{font-weight:800}
+.fstep .lab em{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+.fbar{height:46px;border-radius:12px;background:#f1edf5;overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:12px;background:var(--violet);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.fstep:nth-child(2) .fbar i{background:#8a4fd0}
+.fstep:nth-child(3) .fbar i{background:var(--mint)}
+.fstep:nth-child(4) .fbar i{background:var(--ink)}
+.fstep .val{font-family:var(--display);font-size:22px;min-width:110px;text-align:right}
 
 /* process */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: s; position: relative; }
-.steps li { counter-increment: s; padding: 0 20px 0 0; display: grid; gap: 10px; align-content: start; position: relative; }
-.steps li::before { content: counter(s); font: 400 64px/1 var(--font-display); color: transparent; -webkit-text-stroke: 1.5px var(--lilac); }
-.steps li::after { content: ""; position: absolute; top: 32px; left: 64px; right: 12px; height: 2px; background: linear-gradient(90deg, var(--lilac), transparent); opacity: .5; }
-.steps li:last-child::after { display: none; }
-.steps .time { font-size: 13px; font-weight: 800; color: var(--green); letter-spacing: .04em; text-transform: uppercase; }
-.steps p { color: var(--muted); }
-@media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 36px; } .steps li::after { display: none; } }
-@media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;counter-increment:s;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.steps li:hover{transform:translateY(-6px);border-color:var(--violet)}
+.steps li::before{content:"0" counter(s);font-family:var(--display);color:var(--violet);font-size:18px;display:block;margin-bottom:34px}
+.steps .time{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#efe9f6;color:var(--violet);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.steps p{margin:8px 0 0;color:var(--muted);font-size:15px}
 
-/* work */
-.work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.work figure { aspect-ratio: 5 / 3; margin: 0; border-radius: 14px; overflow: hidden; background: #fbf3ea; border: 1px solid var(--line); transition: transform .25s ease; }
-.work figure:hover { transform: translateY(-4px) rotate(-.4deg); }
-.work img { width: 100%; height: 100%; object-fit: cover; }
-.work-note { margin-top: 18px; color: var(--muted); font-size: 15px; }
-@media (max-width: 900px) { .work { grid-template-columns: 1fr 1fr; } }
-
-/* why + funnel */
-.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.why article { padding: 26px; border-radius: var(--r); background: var(--bg-2); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
-.why p { color: var(--muted); }
-.funnel { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.funnel span { font: 700 13.5px/1 var(--font-body); padding: 10px 14px; border-radius: 10px; background: rgba(185,150,255,.12); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-.funnel span b { color: var(--green); margin-left: 6px; }
-.funnel .to { color: var(--lilac); background: none; border: 0; padding: 0 2px; }
-@media (max-width: 720px) { .why { grid-template-columns: 1fr; } }
-
-/* prices: a price list, not a wall of cards */
-.prices { border-top: 1px solid var(--line); }
-.price { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto; gap: 24px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid var(--line); }
-.price h3 { font-size: 21px; }
-.price p { color: var(--muted); }
-.price .sum { font: 400 22px/1.1 var(--font-display); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-.price .sum small { display: block; font: 600 12.5px/1.3 var(--font-body); color: var(--muted); }
-.price.hot { margin-top: 10px; border: 2px solid var(--green); border-radius: var(--r); padding: 26px 22px;
-  background: radial-gradient(100% 140% at 100% 0%, rgba(47,227,154,.16), transparent 60%), var(--bg-2); }
-.price.hot .sum { color: var(--green); }
-.price.hot .badge { display: inline-block; margin-left: 10px; vertical-align: middle; font: 800 11.5px/1 var(--font-body); color: #07130e; background: var(--green); padding: 5px 9px; border-radius: 999px; }
-.price-rules { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.price-rules div { padding: 18px; border-radius: 14px; border: 1px dashed var(--line); color: var(--muted); font-size: 15px; }
-.price-rules b { color: var(--ink); display: block; margin-bottom: 4px; }
-@media (max-width: 760px) {
-  .price { grid-template-columns: 1fr auto; gap: 6px 16px; }
-  .price p { grid-column: 1 / -1; grid-row: 2; }
-  .price-rules { grid-template-columns: 1fr; }
-}
-
-/* form */
-.lead-sec .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-.lead-sec .side { display: grid; gap: 18px; }
-.lead-sec .side p { color: var(--muted); font-size: 18px; }
-.gets { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
-.gets li { display: flex; gap: 12px; align-items: baseline; }
-.gets li::before { content: "✓"; color: var(--green); font-weight: 800; }
-form { position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-label { display: grid; gap: 7px; font-weight: 700; font-size: 14px; min-width: 0; }
-label span.opt { color: var(--muted); font-weight: 500; }
-input, select, textarea { width: 100%; font: 500 16px/1.4 var(--font-body); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line);
-  border-radius: 12px; padding: 13px 14px; transition: border-color .2s ease; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lilac); }
-textarea { resize: vertical; min-height: 96px; }
-form .btn { width: 100%; margin-top: 4px; }
-.form-msg { font-size: 14.5px; color: var(--muted); min-height: 1.4em; }
-.form-msg.ok { color: var(--green); }
-.form-msg.err { color: #ff9db0; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.consent { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-@media (max-width: 860px) { .lead-sec .wrap { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+/* why + who */
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink)}
+.why article{padding:34px 34px 34px 0;border-bottom:1px solid var(--line)}
+.why article:nth-child(even){padding-left:34px;border-left:1px solid var(--line)}
+.why p{margin:10px 0 0;color:var(--muted)}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.who span{border:1.5px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;transition:background .2s,color .2s}
+.who span:hover{background:var(--ink);color:#fff}
 
 /* faq */
-.faq { display: grid; gap: 10px; max-width: 860px; }
-details { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
-summary { cursor: pointer; list-style: none; padding: 20px 22px; font-weight: 800; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font: 400 24px/1 var(--font-display); color: var(--green); transition: transform .2s ease; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { padding: 0 22px 20px; color: var(--muted); max-width: 70ch; }
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-weight:800;font-size:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:26px;color:var(--violet);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 26px;color:var(--muted);max-width:720px}
 
 /* footer */
-footer { border-top: 1px solid var(--line); padding-block: 40px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
-footer a { color: var(--muted); text-decoration: none; font-weight: 700; }
-footer a:hover { color: var(--ink); }
-footer small { color: var(--muted); }
+footer{padding:80px 0 40px}
+footer .big{font-family:var(--display);font-size:clamp(64px,15vw,210px);line-height:.85;letter-spacing:-.01em;color:var(--ink);margin:0 0 40px;user-select:none}
+footer .big i{font-style:normal;color:var(--violet)}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:24px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer nav a{text-decoration:none;font-weight:700;color:var(--ink)}
+footer nav a:hover{color:var(--violet)}
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .ticker-row { animation: none; }
-  .svc, .work figure, .btn, .btn .arr { transition: none; }
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  section{padding:84px 0}
+  .top nav a:not(.btn){display:none}
+  .hero-grid,.sec-head,.lead-sec .wrap,.calc{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .pains{grid-template-columns:1fr}
+  .pain,.pain+.pain{padding:24px 0;border-left:0}
+  .pain+.pain{border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .price{grid-template-columns:1fr;gap:8px;padding:24px}
+  .price .sum{text-align:left}
+  .price-rules{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .why article,.why article:nth-child(even){padding:26px 0;border-left:0}
+  .svc .inner{grid-template-columns:1fr;padding-left:0}
+  .svc .inner>span{display:none}
+  .svc .tags{justify-content:flex-start}
+  .lead-sec{margin:0;border-radius:28px;padding:72px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .row2,.steps{grid-template-columns:1fr}
+  .svc button{grid-template-columns:44px 1fr auto;gap:12px}
+  .fstep{grid-template-columns:80px 1fr;}
+  .fstep .val{grid-column:2;text-align:left;margin-top:-6px}
+  form{padding:22px}
+  .calc{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" id="topbar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Junction Agency — на початок">
-      <img src="img/logo.png" alt="" width="38" height="38">
-      <span><b>Junction Agency</b><small>сайти, креативи й реклама, що приводять клієнтів</small></span>
-    </a>
+    <a class="brand" href="#top" aria-label="Junction Agency — на початок">Junction<i>.</i></a>
     <nav aria-label="Розділи">
       <a href="#services">Послуги</a>
-      <a href="#process">Як працюємо</a>
-      <a href="#work">Роботи</a>
       <a href="#prices">Ціни</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#process">Як працюємо</a>
       <a href="#faq">Питання</a>
-      <a class="btn btn-main" href="#lead"><span class="long">Безкоштовний розбір</span><span class="short">Розбір</span></a>
+      <a class="btn small" href="#lead">Безкоштовний розбір</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
+    <canvas class="trail" id="trail" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="hero-text">
-        <p class="eyebrow">Junction Agency</p>
-        <h1>Більше клієнтів для вашого <em>бізнесу</em></h1>
-        <p class="lead">Робимо все, що стоїть між вашим продуктом і заявкою: сайт, контент, рекламні креативи й запуск реклами в Meta. Результат рахуємо в заявках і їхній ціні, а не в лайках.</p>
-        <div class="cta">
-          <a class="btn btn-main" href="#lead">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#prices">Подивитись ціни</a>
+      <p class="eyebrow">Junction Agency</p>
+      <h1>Більше <span class="rot" aria-live="off"><span class="chip on">заявок</span><span class="chip" aria-hidden="true">клієнтів</span><span class="chip" aria-hidden="true">продажів</span></span><br>для вашого бізнесу</h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lead">Сайт, контент, рекламні креативи й реклама в Meta в одних руках. Результат рахуємо в заявках і їхній ціні, а не в лайках.</p>
+          <div class="cta">
+            <a class="btn" href="#lead">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#prices">Подивитись ціни</a>
+          </div>
         </div>
-        <p class="note">Розбір вашого Instagram, сайту й реклами — безкоштовно</p>
-      </div>
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="stage-fallback"></div>
-        <canvas id="hero3d"></canvas>
-        <span class="node-label" data-node="0"><i>●</i>Сайт</span>
-        <span class="node-label" data-node="1"><i>●</i>Креатив</span>
-        <span class="node-label" data-node="2"><i>●</i>Реклама</span>
+        <aside class="offer rv">
+          <span class="tag">Безкоштовно</span>
+          <h3>Розбір вашого Instagram, сайту й реклами</h3>
+          <ul>
+            <li>3 конкретні речі, які варто змінити вже зараз</li>
+            <li>Ідеї креативів і офера для вашого бізнесу</li>
+            <li>Чесна оцінка: чи потрібна вам реклама зараз</li>
+          </ul>
+          <a class="btn small" href="#lead">Хочу розбір <span class="arr" aria-hidden="true">→</span></a>
+        </aside>
       </div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-row">
-      <span>Сайти</span><span>Каруселі</span><span>Reels</span><span>UGC</span><span>Рекламні креативи</span><span>Meta Ads</span><span>Звіти по заявках</span>
-      <span>Сайти</span><span>Каруселі</span><span>Reels</span><span>UGC</span><span>Рекламні креативи</span><span>Meta Ads</span><span>Звіти по заявках</span>
+  <div class="wrap">
+    <div class="pains rv">
+      <div class="pain"><q>Постимо регулярно, а заявок немає</q><p>Контент збирає лайки, але не веде людину до запису чи покупки.</p></div>
+      <div class="pain"><q>Реклама крутиться, але що вона дає?</q><p>Гроші списуються, а скільки заявок принесло кожне оголошення, ніхто не знає.</p></div>
+      <div class="pain"><q>Люди заходять на сайт і йдуть</q><p>Сторінка не відповідає на питання клієнта й не дає простого способу залишити заявку.</p></div>
     </div>
   </div>
 
-  <section id="pains">
+  <section id="services">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Знайомо?</p>
-        <h2>Маркетинг є, а клієнтів більше не стає</h2>
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Послуги</p><h2>Беріть одну послугу <span class="chip">або все</span> разом</h2></div>
+        <p>Кожну частину можна замовити окремо. Разом вони працюють сильніше: креатив зупиняє, сайт переконує, реклама приводить, а звіт показує, що спрацювало.</p>
       </div>
-      <div class="pains">
-        <div class="pain"><q>Постимо регулярно, а заявок немає</q><p>Контент збирає лайки, але не веде людину до запису чи покупки.</p></div>
-        <div class="pain"><q>Реклама крутиться, але що вона дає?</q><p>Гроші списуються, а скільки заявок принесло кожне оголошення, ніхто не знає.</p></div>
-        <div class="pain"><q>Люди заходять на сайт і йдуть</q><p>Сторінка не відповідає на питання клієнта й не дає простого способу залишити заявку.</p></div>
-      </div>
-      <p class="pains-answer">Ми з'єднуємо ці частини в одну систему: <b>креатив зупиняє</b>, <b>сайт переконує</b>, <b>реклама приводить</b>, а звіт показує, що спрацювало.</p>
-    </div>
-  </section>
-
-  <section id="services" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Послуги</p>
-        <h2>Беріть одну послугу або все разом</h2>
-        <p>Кожну частину можна замовити окремо. Разом вони працюють сильніше, тому комплекс дешевший.</p>
-      </div>
-      <div class="services">
-        <article class="svc">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg></div>
-          <h3>Сайти й лендінги</h3>
-          <p>Сторінка, яка пояснює цінність і збирає заявки. З формою, пікселем і аналітикою з першого дня.</p>
-          <ul><li>Лендінг</li><li>Форма + CRM</li><li>Піксель, GA4</li></ul>
-        </article>
-        <article class="svc">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
-          <h3>Контент</h3>
-          <p>Каруселі й Reels, які зберігають і пересилають. Теми беремо з реальних питань і страхів ваших клієнтів.</p>
-          <ul><li>Каруселі</li><li>Reels</li><li>Сценарії</li></ul>
-        </article>
-        <article class="svc">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></div>
-          <h3>Рекламні креативи</h3>
-          <p>Ролики для реклами з кількома варіантами перших секунд. Так тест швидко показує, який хук зупиняє людей.</p>
-          <ul><li>Монтаж</li><li>UGC-зйомка</li><li>Варіації хуків</li></ul>
-        </article>
-        <article class="svc">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></div>
-          <h3>Реклама в Meta</h3>
-          <p>Instagram і Facebook: налаштування кабінету й пікселя, аудиторії, тести, оптимізація. Бюджет ви платите напряму в Meta.</p>
-          <ul><li>Налаштування</li><li>A/B-тести</li><li>Оптимізація</li></ul>
-        </article>
-        <article class="svc">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-          <h3>Звітність</h3>
-          <p>Щотижня бачите, скільки заявок прийшло, по чому і з якого оголошення. Без розмитих «охоплень».</p>
-          <ul><li>UTM-мітки</li><li>Ціна заявки</li><li>Щотижневий звіт</li></ul>
-        </article>
+      <div class="svc-list rv" id="svcList">
+        <div class="svc open">
+          <button aria-expanded="true"><span class="n">01</span><span class="t">Сайти й лендінги</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="body"><div><div class="inner"><span></span><p>Сторінка, яка пояснює цінність і збирає заявки. З формою, пікселем і аналітикою з першого дня.</p><div class="tags"><span>Лендінг</span><span>Форма + CRM</span><span>Піксель, GA4</span></div></div></div></div>
+        </div>
+        <div class="svc">
+          <button aria-expanded="false"><span class="n">02</span><span class="t">Контент</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="body"><div><div class="inner"><span></span><p>Каруселі й Reels, які зберігають і пересилають. Теми беремо з реальних питань і страхів ваших клієнтів.</p><div class="tags"><span>Каруселі</span><span>Reels</span><span>Сценарії</span></div></div></div></div>
+        </div>
+        <div class="svc">
+          <button aria-expanded="false"><span class="n">03</span><span class="t">Рекламні креативи</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="body"><div><div class="inner"><span></span><p>Ролики й банери для реклами з кількома варіантами перших секунд. Так тест швидко показує, який хук зупиняє людей.</p><div class="tags"><span>Монтаж</span><span>UGC</span><span>Банери</span><span>Варіації хуків</span></div></div></div></div>
+        </div>
+        <div class="svc">
+          <button aria-expanded="false"><span class="n">04</span><span class="t">Реклама в Meta</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="body"><div><div class="inner"><span></span><p>Instagram і Facebook: налаштування кабінету й пікселя, аудиторії, тести, оптимізація. Бюджет ви платите напряму в Meta.</p><div class="tags"><span>Налаштування</span><span>A/B-тести</span><span>Оптимізація</span></div></div></div></div>
+        </div>
+        <div class="svc">
+          <button aria-expanded="false"><span class="n">05</span><span class="t">Звітність</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="body"><div><div class="inner"><span></span><p>Щотижня бачите, скільки заявок прийшло, по чому і з якого оголошення. Без розмитих «охоплень».</p><div class="tags"><span>UTM-мітки</span><span>Ціна заявки</span><span>Щотижневий звіт</span></div></div></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="who">
+  <section id="prices" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Для кого</p>
-        <h2>Працюємо з тими, кому потрібні заявки</h2>
-      </div>
-      <div class="who">
-        <article><span class="tag">Наш основний досвід</span><h3>Онлайн-школи й курси</h3><p>Знаємо всю дорогу учня: заявка → пробне заняття → оплата. Тому робимо рекламу під записи, а не під перегляди.</p></article>
-        <article><h3>Експерти й викладачі</h3><p>Психологи, тренери, репетитори, консультанти, яким потрібен стабільний потік клієнтів.</p></article>
-        <article><h3>Малий бізнес і послуги</h3><p>Студії, салони, сервіси й магазини, які хочуть зрозуміти, скільки клієнтів приносить кожна гривня реклами.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Як працюємо</p>
-        <h2>Від першої розмови до заявок</h2>
-      </div>
-      <ol class="steps">
-        <li><span class="time">1 день · безкоштовно</span><h3>Розбір</h3><p>Дивимося ваш продукт, Instagram, сайт і рекламу. Показуємо, де губляться клієнти.</p></li>
-        <li><span class="time">2–3 дні</span><h3>Стратегія й офер</h3><p>Визначаємо аудиторію, болі й пропозицію, від якої складно відмовитися.</p></li>
-        <li><span class="time">до 7 днів</span><h3>Запуск</h3><p>Готуємо сайт, креативи й рекламу, підключаємо аналітику та запускаємо тест.</p></li>
-        <li><span class="time">щотижня</span><h3>Звіт і покращення</h3><p>Вимикаємо те, що не працює, масштабуємо те, що приносить заявки.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Роботи</p>
-        <h2>Каруселі для онлайн-школи мов</h2>
-        <p>Перші слайди каруселей, які ми робимо для онлайн-школи словацької й німецької мов: ідея, тексти й дизайн.</p>
-      </div>
-      <div class="work">
-        <figure><img src="img/w02.jpg" alt="Карусель «Перші 24 години у Словаччині»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w03.jpg" alt="Карусель «Слова, які звучать не так»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w04.jpg" alt="Карусель «Слова про пожежу»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w05.jpg" alt="Карусель «Слова для кафе і ресторану»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w06.jpg" alt="Карусель «Слова-протилежності»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w07.jpg" alt="Карусель «Слова, корисні на роботі»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w08.jpg" alt="Карусель «Перша допомога»" loading="lazy" width="1000" height="600"></figure>
-        <figure><img src="img/w09.jpg" alt="Карусель «Слова, які здивують»" loading="lazy" width="1000" height="600"></figure>
-      </div>
-      <p class="work-note">Кейси з цифрами реклами додамо після перших запусків.</p>
-    </div>
-  </section>
-
-  <section id="why">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Чому Junction</p>
-        <h2>Рахуємо заявки, а не лайки</h2>
-      </div>
-      <div class="why">
-        <article><h3>Знаємо, що відбувається після кліку</h3><p>Ми самі працюємо з заявками в онлайн-школі, тому бачимо, які ліди доходять до оплати, а які ні.</p></article>
-        <article><h3>Усе в одних руках</h3><p>Сайт, креатив і реклама робляться разом, тож обіцянка в рекламі збігається з тим, що людина бачить на сайті.</p></article>
-        <article><h3>Багато варіантів для тесту</h3><p>Робимо кілька версій перших секунд кожного ролика власним інструментом, тож переможця видно швидше й дешевше.</p></article>
-        <article><h3>Прозорі цифри</h3><p>UTM-мітки на кожному оголошенні й щотижневий звіт: ви знаєте, звідки прийшов кожен клієнт.</p></article>
-      </div>
-      <div class="funnel" aria-label="Метрики, за якими ми дивимося на воронку">
-        <span>Покази<b>CPM</b></span><span class="to">→</span>
-        <span>Кліки<b>CTR</b></span><span class="to">→</span>
-        <span>Заявки<b>CPL</b></span><span class="to">→</span>
-        <span>Клієнти<b>CPA</b></span>
-      </div>
-    </div>
-  </section>
-
-  <section id="prices">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Ціни</p>
-        <h2>Пакети й ціни</h2>
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Ціни</p><h2>Скільки це <span class="chip">коштує</span></h2></div>
         <p>Точну вартість називаємо після безкоштовного розбору, коли зрозуміло обсяг роботи.</p>
       </div>
-      <div class="prices">
+      <div class="prices rv">
         <div class="price"><h3>Контент</h3><p>8 каруселей на місяць, тексти й дизайн, 1 коло правок</p><div class="sum">від 3 000 ₴<small>на місяць</small></div></div>
         <div class="price"><h3>Креативи: монтаж</h3><p>5 рекламних креативів із ваших матеріалів + варіації хуків для тесту</p><div class="sum">від 3 800 ₴<small>за пакет</small></div></div>
         <div class="price"><h3>Креативи зі зйомкою</h3><p>Сценарій, UGC-зйомка й монтаж, 3–5 роликів</p><div class="sum">від 9 000 ₴<small>за пакет</small></div></div>
@@ -433,7 +338,7 @@ footer small { color: var(--muted); }
         <div class="price"><h3>Реклама в Meta</h3><p>Налаштування, ведення, оптимізація, звіт щотижня</p><div class="sum">від 6 000 ₴<small>на місяць</small></div></div>
         <div class="price hot"><h3>Junction під ключ <span class="badge">вигідно</span></h3><p>Контент + рекламні креативи + ведення реклами + звіт. Лендінг для клієнтів комплексу зі знижкою 50%</p><div class="sum">від 10 000 ₴<small>на місяць</small></div></div>
       </div>
-      <div class="price-rules">
+      <div class="price-rules rv">
         <div><b>Рекламний бюджет окремо</b>Ви платите його напряму в Meta зі своєї картки. Ми бачимо кожну гривню, але не тримаємо ваші гроші.</div>
         <div><b>−50% для перших трьох клієнтів</b>В обмін на чесний відгук і дозвіл показати результати в кейсі.</div>
         <div><b>Розбір безкоштовно</b>Покажемо, що можна покращити, навіть якщо ви вирішите не працювати з нами.</div>
@@ -443,17 +348,17 @@ footer small { color: var(--muted); }
 
   <section id="lead" class="lead-sec">
     <div class="wrap">
-      <div class="side">
+      <div class="side rv">
         <p class="eyebrow">Безкоштовний розбір</p>
-        <h2>Покажемо, де ви втрачаєте клієнтів</h2>
+        <h2>Покажемо, де ви <span class="chip">втрачаєте</span> клієнтів</h2>
         <p>Залиште заявку, і ми подивимося ваш Instagram, сайт і рекламу. Відповімо протягом дня.</p>
         <ul class="gets">
-          <li>3 конкретні речі, які варто змінити вже зараз</li>
-          <li>Ідеї креативів і офера саме для вашого бізнесу</li>
-          <li>Чесна оцінка: чи потрібна вам реклама зараз</li>
+          <li><span>01</span>3 конкретні речі, які варто змінити вже зараз</li>
+          <li><span>02</span>Ідеї креативів і офера саме для вашого бізнесу</li>
+          <li><span>03</span>Чесна оцінка: чи потрібна вам реклама зараз</li>
         </ul>
       </div>
-      <form id="leadForm" novalidate>
+      <form id="leadForm" novalidate class="rv">
         <div class="row2">
           <label for="f-name">Ваше ім'я<input id="f-name" name="name" autocomplete="name" required placeholder="Олена"></label>
           <label for="f-biz">Бізнес або проєкт<input id="f-biz" name="business" required placeholder="Онлайн-школа англійської"></label>
@@ -475,20 +380,74 @@ footer small { color: var(--muted); }
         <label for="f-pain">Що зараз найбільше болить <span class="opt">(необов'язково)</span><textarea id="f-pain" name="pain" placeholder="Наприклад: реклама є, а заявок мало"></textarea></label>
         <input type="hidden" id="f-utm" name="utm">
         <label class="hp" for="f-website" aria-hidden="true">Не заповнюйте<input id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn-main" type="submit">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn" type="submit">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></button>
         <p class="consent">Надсилаючи форму, ви погоджуєтеся з <a href="privacy.html">політикою конфіденційності</a> і з тим, що ми зв'яжемося з вами щодо заявки.</p>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
-  <section id="faq">
+  <section id="calc">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Питання</p>
-        <h2>Часті питання</h2>
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Калькулятор</p><h2>Скільки клієнтів дасть <span class="chip">ваш бюджет?</span></h2></div>
+        <p>Потягніть повзунок і подивіться, як бюджет перетворюється на покази, кліки, заявки й клієнтів.</p>
       </div>
-      <div class="faq">
+      <div class="calc rv">
+        <div>
+          <label for="budget" style="color:var(--muted)">Рекламний бюджет на місяць</label>
+          <div class="budget" id="budgetOut">10 000 ₴</div>
+          <input type="range" id="budget" min="3000" max="60000" step="1000" value="10000" aria-describedby="calcNote">
+          <small id="calcNote">Цифри умовні: CPM 100 ₴, CTR 1%, 10% кліків стають заявками, 20% заявок купують. У кожного бізнесу вони свої — точно порахуємо на розборі.</small>
+          <a class="btn small" href="#lead" style="margin-top:22px">Порахувати для мого бізнесу <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="funnel" aria-live="polite">
+          <div class="fstep"><span class="lab">Покази<em>CPM</em></span><span class="fbar"><i style="width:100%"></i></span><span class="val" data-k="imp">100 000</span></div>
+          <div class="fstep"><span class="lab">Кліки<em>CTR</em></span><span class="fbar"><i style="width:60%"></i></span><span class="val" data-k="clk">1 000</span></div>
+          <div class="fstep"><span class="lab">Заявки<em>CPL</em></span><span class="fbar"><i style="width:36%"></i></span><span class="val" data-k="lead">100</span></div>
+          <div class="fstep"><span class="lab">Клієнти<em>CPA</em></span><span class="fbar"><i style="width:20%"></i></span><span class="val" data-k="cli">20</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Як працюємо</p><h2>Від першої розмови <span class="chip">до заявок</span></h2></div>
+      </div>
+      <ol class="steps rv">
+        <li><span class="time">1 день · безкоштовно</span><h3>Розбір</h3><p>Дивимося ваш продукт, Instagram, сайт і рекламу. Показуємо, де губляться клієнти.</p></li>
+        <li><span class="time">2–3 дні</span><h3>Стратегія й офер</h3><p>Визначаємо аудиторію, болі й пропозицію, від якої складно відмовитися.</p></li>
+        <li><span class="time">до 7 днів</span><h3>Запуск</h3><p>Готуємо сайт, креативи й рекламу, підключаємо аналітику та запускаємо тест.</p></li>
+        <li><span class="time">щотижня</span><h3>Звіт і покращення</h3><p>Вимикаємо те, що не працює, масштабуємо те, що приносить заявки.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="why" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Чому Junction</p><h2>Рахуємо <span class="chip v">заявки</span>, а не лайки</h2></div>
+      </div>
+      <div class="why rv">
+        <article><h3>Знаємо, що відбувається після кліку</h3><p>Ми самі працюємо з заявками, тому бачимо, які ліди доходять до оплати, а які ні.</p></article>
+        <article><h3>Усе в одних руках</h3><p>Сайт, креатив і реклама робляться разом, тож обіцянка в рекламі збігається з тим, що людина бачить на сайті.</p></article>
+        <article><h3>Багато варіантів для тесту</h3><p>Робимо кілька версій перших секунд кожного ролика власним інструментом, тож переможця видно швидше й дешевше.</p></article>
+        <article><h3>Прозорі цифри</h3><p>UTM-мітки на кожному оголошенні й щотижневий звіт: ви знаєте, звідки прийшов кожен клієнт.</p></article>
+      </div>
+      <div class="who rv" aria-label="З ким працюємо">
+        <span>Онлайн-школи й курси</span><span>Експерти й викладачі</span><span>Психологи й тренери</span><span>Студії й салони</span><span>Сервіси й послуги</span><span>Магазини</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">Питання</p><h2>Часті <span class="chip">питання</span></h2></div>
+      </div>
+      <div class="faq rv">
         <details><summary>Скільки грошей потрібно на саму рекламу?</summary><p>Для першого тесту зазвичай вистачає невеликого денного бюджету на 5–7 днів. Точну суму підбираємо на розборі під ваш продукт і ціну клієнта. Бюджет ви платите напряму в Meta.</p></details>
         <details><summary>Коли будуть перші заявки?</summary><p>Перші цифри видно вже за кілька днів тесту. Гарантувати кількість заявок наперед чесно не може ніхто, але щотижня ви бачитимете, що працює, а що ми змінюємо.</p></details>
         <details><summary>Можна замовити тільки одну послугу?</summary><p>Так. Наприклад, лише лендінг або лише креативи. Комплекс просто вигідніший, бо всі частини працюють разом.</p></details>
@@ -501,21 +460,22 @@ footer small { color: var(--muted); }
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="38" height="38"><span><b>Junction Agency</b><small>сайти, креативи й реклама, що приводять клієнтів</small></span></a>
-    <nav aria-label="Контакти">
-      <a href="https://www.instagram.com/junction_agency/" target="_blank" rel="noopener">Instagram</a>
-      <a href="#lead">Залишити заявку</a>
-      <a href="privacy.html">Політика конфіденційності</a>
-    </nav>
-    <small>© 2026 Junction Agency</small>
+    <p class="big" aria-hidden="true">Junction<i>.</i></p>
+    <div class="row">
+      <span>© 2026 Junction Agency · сайти, креативи й реклама, що приводять клієнтів</span>
+      <nav aria-label="Контакти">
+        <a href="https://www.instagram.com/junction_agency/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#lead">Залишити заявку</a>
+        <a href="privacy.html">Політика конфіденційності</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
 <script src="config.js"></script>
 <script src="pixel.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ---------- lead form: sends to the CRM endpoint once it is set (Apps Script URL) ---------- */
+/* ---------- lead form: sends to the CRM endpoint once it is set (Apps Script URL) — unchanged logic ---------- */
 (function () {
   var form = document.getElementById("leadForm"), msg = document.getElementById("formMsg");
   try {                                                 // keep where the visitor came from (utm_* from the ad link)
@@ -541,133 +501,70 @@ footer small { color: var(--muted); }
   });
 })();
 
-/* ---------- hero 3D: the logo's two strands crossing, with Site / Creative / Ads flowing into the junction ---------- */
+/* ---------- interface: header line, rotating word, services accordion, reveal, calculator, cursor trail ---------- */
 (function () {
-  var stage = document.getElementById("stage"), canvas = document.getElementById("hero3d");
-  if (!window.THREE || !stage) return;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  stage.classList.add("ready");
 
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  var bar = document.getElementById("topbar");
+  addEventListener("scroll", function () { bar.classList.toggle("scrolled", scrollY > 10); }, { passive: true });
 
-  scene.add(new THREE.AmbientLight(0xb8a0ff, 0.55));
-  var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 5, 6); scene.add(key);
-  var rimV = new THREE.PointLight(0x9b5cff, 2.2, 20); rimV.position.set(-4, 2, 3); scene.add(rimV);
-  var rimG = new THREE.PointLight(0x2fe39a, 1.8, 20); rimG.position.set(4, -2, 3); scene.add(rimG);
+  // rotating word in the headline
+  var words = document.querySelectorAll(".hero .rot span"), wi = 0;
+  if (!reduce && words.length > 1) setInterval(function () {
+    words[wi].classList.remove("on"); words[wi].setAttribute("aria-hidden", "true");
+    wi = (wi + 1) % words.length;
+    words[wi].classList.add("on"); words[wi].removeAttribute("aria-hidden");
+  }, 2200);
 
-  function glowTex(inner) {
-    var c = document.createElement("canvas"); c.width = c.height = 128; var g = c.getContext("2d");
-    var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(.35, inner.replace("1)", ".35)")); gr.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128); var t = new THREE.CanvasTexture(c); return t;
-  }
-  var glowW = glowTex("rgba(255,255,255,1)");
-
-  /* the logo: two thick glossy strands that cross in the middle */
-  var logo = new THREE.Group(); scene.add(logo);
-  function strand(sign, colA, colB) {
-    var pts = [];
-    for (var i = 0; i <= 48; i++) {
-      var t = i / 48;
-      pts.push(new THREE.Vector3(-1.55 + 3.1 * t, sign * 1.35 * Math.cos(Math.PI * t), sign * 0.32 * Math.sin(Math.PI * t)));
-    }
-    var curve = new THREE.CatmullRomCurve3(pts);
-    var geo = new THREE.TubeGeometry(curve, 160, 0.34, 32, false);
-    // vertex colours fade along the strand like the gradient in the logo
-    var cA = new THREE.Color(colA), cB = new THREE.Color(colB), col = [], uv = geo.attributes.uv;
-    for (var k = 0; k < uv.count; k++) { var c = cA.clone().lerp(cB, uv.getX(k)); col.push(c.r, c.g, c.b); }
-    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-    var mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15, emissive: new THREE.Color(colB).multiplyScalar(0.12) });
-    var mesh = new THREE.Mesh(geo, mat); logo.add(mesh);
-    [0, 1].forEach(function (e) {
-      var capMat = new THREE.MeshPhysicalMaterial({ color: e ? colB : colA, roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15, emissive: new THREE.Color(colB).multiplyScalar(0.12) });
-      var cap = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), capMat); cap.position.copy(curve.getPoint(e)); logo.add(cap);
+  // services: one open at a time
+  var items = document.querySelectorAll(".svc");
+  items.forEach(function (it) {
+    it.querySelector("button").addEventListener("click", function () {
+      var was = it.classList.contains("open");
+      items.forEach(function (o) { o.classList.remove("open"); o.querySelector("button").setAttribute("aria-expanded", "false"); });
+      if (!was) { it.classList.add("open"); this.setAttribute("aria-expanded", "true"); }
     });
-  }
-  strand(1, 0x4b0082, 0xa66bff);   // purple: top-left → bottom-right
-  strand(-1, 0x12a56a, 0x46f2ad);  // green: bottom-left → top-right
-  var core = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowW, color: 0xd9c4ff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-  core.scale.set(2.6, 2.6, 1); logo.add(core);
-
-  /* three service nodes, curved links into the crossing, particles flowing along them */
-  var nodeDefs = [
-    { p: new THREE.Vector3(-2.75, 1.85, -0.6), c: 0xb996ff },
-    { p: new THREE.Vector3(2.85, 1.55, -0.9), c: 0x2fe39a },
-    { p: new THREE.Vector3(0.35, -2.6, 0.4), c: 0xffffff }
-  ];
-  var flows = [];
-  nodeDefs.forEach(function (n) {
-    var orb = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), new THREE.MeshBasicMaterial({ color: n.c }));
-    orb.position.copy(n.p); scene.add(orb);
-    var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowW, color: n.c, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
-    halo.scale.set(1.1, 1.1, 1); halo.position.copy(n.p); scene.add(halo);
-    var mid = n.p.clone().multiplyScalar(0.5).add(new THREE.Vector3(n.p.y * 0.25, -n.p.x * 0.25, 0.8));
-    var curve = new THREE.QuadraticBezierCurve3(n.p.clone(), mid, new THREE.Vector3(0, 0, 0));
-    var line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(60)),
-      new THREE.LineBasicMaterial({ color: n.c, transparent: true, opacity: 0.35 }));
-    scene.add(line);
-    var N = 16, pos = new Float32Array(N * 3), geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    var pts = new THREE.Points(geo, new THREE.PointsMaterial({ map: glowW, color: n.c, size: 0.22, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    scene.add(pts);
-    n.orb = orb; n.halo = halo;
-    flows.push({ curve: curve, pos: pos, geo: geo, N: N, off: Math.random() });
   });
 
-  /* faint dust far behind for depth */
-  (function () {
-    var N = 260, p = new Float32Array(N * 3);
-    for (var i = 0; i < N; i++) { p[i * 3] = (Math.random() - .5) * 18; p[i * 3 + 1] = (Math.random() - .5) * 14; p[i * 3 + 2] = -4 - Math.random() * 8; }
-    var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
-    var dust = new THREE.Points(g, new THREE.PointsMaterial({ map: glowW, color: 0x9b7bd8, size: 0.12, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
-    dust.name = "dust"; scene.add(dust);
+  // reveal on scroll
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add("in"); });
+
+  // calculator (example numbers)
+  var r = document.getElementById("budget"), out = document.getElementById("budgetOut");
+  var fmt = function (n) { return Math.round(n).toLocaleString("uk-UA").replace(/,/g, " "); };
+  function calc() {
+    var b = +r.value, imp = b / 100 * 1000, clk = imp * 0.01, lead = clk * 0.10, cli = lead * 0.20;
+    out.textContent = fmt(b) + " ₴";
+    r.style.setProperty("--p", ((b - r.min) / (r.max - r.min) * 100) + "%");
+    var v = { imp: imp, clk: clk, lead: lead, cli: cli }, max = 60000 / 100 * 1000;
+    document.querySelectorAll(".fstep .val").forEach(function (el) { el.textContent = fmt(v[el.dataset.k]); });
+    var w = [imp / max, Math.sqrt(clk / (max * .01)), Math.sqrt(lead / (max * .001)) * .8, Math.sqrt(cli / (max * .0002)) * .6];
+    document.querySelectorAll(".fbar i").forEach(function (el, i) { el.style.width = Math.max(6, Math.min(100, w[i] * 100)) + "%"; });
+  }
+  r.addEventListener("input", calc); calc();
+
+  // hero: soft violet/green ribbon that follows the cursor (desktop only)
+  var cv = document.getElementById("trail");
+  if (reduce || !cv || !matchMedia("(pointer:fine)").matches) return;
+  var ctx = cv.getContext("2d"), pts = [], dpr = Math.min(devicePixelRatio || 1, 2), hero = cv.parentNode, W = 0, H = 0;
+  function size() { var b = hero.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener("resize", size);
+  hero.addEventListener("pointermove", function (e) { var b = hero.getBoundingClientRect(); pts.push({ x: e.clientX - b.left, y: e.clientY - b.top, a: 1 }); if (pts.length > 40) pts.shift(); });
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i], q = pts[i - 1]; p.a *= .955;
+      ctx.strokeStyle = i % 2 ? "rgba(106,31,176," + (p.a * .5) + ")" : "rgba(82,201,143," + (p.a * .6) + ")";
+      ctx.lineWidth = 2 + 16 * p.a; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    pts = pts.filter(function (p) { return p.a > .03; });
+    requestAnimationFrame(loop);
   })();
-
-  var labels = Array.prototype.slice.call(stage.querySelectorAll(".node-label"));
-  var W = 1, H = 1;
-  function resize() {
-    var r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
-    renderer.setSize(W, H, false); camera.aspect = W / H;
-    camera.position.set(0, 0, W / H < 1.1 ? 11.6 : 10.2); camera.updateProjectionMatrix();
-    if (reduce) draw(0);
-  }
-
-  var mx = 0, my = 0, rx = 0, ry = 0, v = new THREE.Vector3();
-  window.addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-
-  function draw(t) {
-    rx += (my * 0.32 - rx) * 0.05; ry += (mx * 0.5 - ry) * 0.05;
-    logo.rotation.set(rx + Math.sin(t * 0.6) * 0.06, ry + Math.sin(t * 0.35) * 0.25, Math.sin(t * 0.4) * 0.04);
-    logo.position.y = Math.sin(t * 0.9) * 0.08;
-    core.material.opacity = 0.45 + Math.sin(t * 2.2) * 0.12;
-    scene.rotation.y = ry * 0.35; scene.rotation.x = rx * 0.25;
-    flows.forEach(function (f) {
-      for (var i = 0; i < f.N; i++) {
-        var u = ((t * 0.22 + f.off + i / f.N) % 1); var pt = f.curve.getPoint(u);
-        f.pos[i * 3] = pt.x; f.pos[i * 3 + 1] = pt.y; f.pos[i * 3 + 2] = pt.z;
-      }
-      f.geo.attributes.position.needsUpdate = true;
-    });
-    nodeDefs.forEach(function (n, i) { n.halo.scale.setScalar(1 + Math.sin(t * 2 + i * 2) * 0.12); });
-    var dust = scene.getObjectByName("dust"); if (dust) dust.rotation.z = t * 0.01;
-    renderer.render(scene, camera);
-    scene.updateMatrixWorld();
-    labels.forEach(function (el, i) {
-      v.copy(nodeDefs[i].p).applyMatrix4(scene.matrixWorld).project(camera);
-      el.style.transform = "translate(-50%, -50%) translate(" + ((v.x * 0.5 + 0.5) * W).toFixed(1) + "px," + ((-v.y * 0.5 + 0.5) * H + 26).toFixed(1) + "px)";
-    });
-  }
-
-  var visible = true, t0 = performance.now();
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(stage);
-  function loop(now) { requestAnimationFrame(loop); if (!visible || document.hidden) return; draw((now - t0) / 1000); }
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener("resize", resize);
-  resize();
-  if (reduce) draw(0); else requestAnimationFrame(loop);
 })();
 </script>
 </body>
