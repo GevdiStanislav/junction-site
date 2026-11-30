@@ -233,6 +233,18 @@ form .btn{justify-content:center;padding:17px}
 .flash{animation:flash 1.6s var(--ease)}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(82,201,143,.8)}100%{box-shadow:0 0 0 22px rgba(82,201,143,0)}}
 
+.t-lead{display:flex;flex-direction:column}
+.t-lead>*:not(.fan){position:relative;z-index:3}
+.next{margin-top:auto;padding-top:28px;max-width:52%}
+.next .label{color:#9d92b8;display:block;margin-bottom:12px}
+.next ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:n}
+.next li{position:relative;padding-left:22px;font-size:14px;color:#cfc6e3}
+.next li::before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.next li:not(:last-child)::after{content:"";position:absolute;left:4px;top:18px;bottom:-14px;width:1px;background:#3a2f55}
+.next b{display:block;color:#fff;font-size:15px}
+.t-lead .fan{bottom:-56px;right:0;transform:scale(.74);transform-origin:bottom right}
+@media (max-width:620px){.t-lead .fan{display:none}.next{max-width:100%}}
+
 /* process */
 .step .n{font-family:var(--display);font-size:15px;color:var(--violet);display:block;margin-bottom:40px}
 .step .time{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--soft);color:var(--violet);padding:4px 10px;border-radius:999px;margin-bottom:10px}
@@ -415,7 +427,7 @@ footer nav a:hover{color:var(--violet)}
   <section id="lead">
     <div class="wrap">
       <div class="bento rv">
-        <div class="tile c5 dark lead-side">
+        <div class="tile c5 dark lead-side t-lead">
           <span class="label">Безкоштовний розбір</span>
           <h2>Покажемо, де ви <span class="chip">втрачаєте</span> клієнтів</h2>
           <p>Залиште заявку, і ми подивимося ваш Instagram, сайт і рекламу. Відповімо протягом дня.</p>
@@ -424,6 +436,15 @@ footer nav a:hover{color:var(--violet)}
             <li><span>02</span>Ідеї креативів і офера саме для вашого бізнесу</li>
             <li><span>03</span>Чесна оцінка: чи потрібна вам реклама зараз</li>
           </ul>
+          <div class="next">
+            <span class="label">Що буде після заявки</span>
+            <ol>
+              <li><b>Сьогодні</b>Напишемо вам у Telegram або зателефонуємо</li>
+              <li><b>За 1 день</b>Подивимось ваш Instagram, сайт і рекламу</li>
+              <li><b>Далі</b>Покажемо, що змінити. Без зобов'язань</li>
+            </ol>
+          </div>
+          <div class="fan" aria-hidden="true"><img src="img/work/07_2.jpg" alt="" loading="lazy"><img src="img/work/09_2.jpg" alt="" loading="lazy"><img src="img/work/05_2.jpg" alt="" loading="lazy"></div>
         </div>
         <div class="tile c7" id="formTile">
           <form id="leadForm" novalidate>
