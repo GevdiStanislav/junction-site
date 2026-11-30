@@ -248,6 +248,11 @@ form .btn{justify-content:center;padding:17px}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:0 0 20px;color:var(--muted)}
 
+.ask{align-self:start;display:flex;flex-direction:column;gap:12px}
+.ask h3{font-size:26px}
+.ask p{margin:0 0 6px;color:#e8dcff}
+.ask .btn{align-self:flex-start}
+
 /* footer */
 footer{padding:70px 0 30px}
 .big{font-family:var(--display);font-size:clamp(70px,16vw,230px);line-height:.85;margin:0 0 24px;user-select:none}
@@ -466,14 +471,20 @@ footer nav a:hover{color:var(--violet)}
 
   <section id="faq">
     <div class="wrap">
+      <div class="head rv"><h2>Часті <span class="chip">питання</span></h2></div>
       <div class="bento rv">
-        <div class="tile c4 violet" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px"><h2 style="font-size:clamp(32px,3.4vw,46px);line-height:1.08">Часті питання</h2><a class="btn mint" href="#lead" data-service="Ще не знаю — потрібен розбір" style="align-self:flex-start">Не знайшли відповідь? Напишіть</a></div>
         <div class="tile c8 faq">
           <details><summary>Скільки грошей потрібно на саму рекламу?</summary><p>Для першого тесту зазвичай вистачає невеликого денного бюджету на 5–7 днів. Точну суму підбираємо на розборі під ваш продукт і ціну клієнта. Бюджет ви платите напряму в Meta.</p></details>
           <details><summary>Коли будуть перші заявки?</summary><p>Перші цифри видно вже за кілька днів тесту. Гарантувати кількість заявок наперед чесно не може ніхто, але щотижня ви бачитимете, що працює, а що ми змінюємо.</p></details>
           <details><summary>Можна замовити тільки одну послугу?</summary><p>Так. Наприклад, лише лендінг або лише креативи. Комплекс просто вигідніший, бо всі частини працюють разом.</p></details>
           <details><summary>Як ви рахуєте результат?</summary><p>Ставимо UTM-мітки на кожне оголошення й підключаємо піксель. У звіті бачите кількість заявок, ціну заявки й оголошення, яке їх принесло.</p></details>
           <details><summary>Ви працюєте лише з онлайн-школами?</summary><p>Ні. Онлайн-освіта — наш основний досвід, але ми працюємо з експертами, послугами й малим бізнесом.</p></details>
+        </div>
+        <div class="tile c4 violet ask">
+          <span class="label" style="color:#e8dcff">Не знайшли відповідь?</span>
+          <h3>Запитайте нас напряму</h3>
+          <p>Напишіть у формі, що вас цікавить, і ми відповімо протягом дня.</p>
+          <a class="btn mint" href="#lead" data-service="Ще не знаю — потрібен розбір">Поставити питання <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
