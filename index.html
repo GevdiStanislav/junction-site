@@ -86,7 +86,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em}
 .t-slots b{font-size:20px;display:block}
 .t-price{display:flex;flex-direction:column;justify-content:space-between}
 .t-price .sum{font-family:var(--display);font-size:clamp(30px,3vw,40px);line-height:1}
-.t-price span{color:var(--muted);font-weight:700}
+.t-price .sum+span{color:var(--muted);font-weight:700}
 .t-7 h3{font-size:20px;margin-bottom:22px}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
 .tl::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:3px;background:var(--line)}
@@ -145,6 +145,38 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em}
 .pr:not(.dark):hover h3{color:var(--violet)}
 .big i{display:inline-block;transition:transform .8s var(--ease)}
 .big:hover i{transform:translateY(-14px)}
+
+
+/* real work inside tiles */
+.fan{position:absolute;right:26px;bottom:-34px;width:270px;height:250px;pointer-events:none}
+.fan img{position:absolute;width:150px;height:186px;object-fit:cover;border-radius:16px;box-shadow:0 20px 34px -16px rgba(0,0,0,.55);transition:transform 1s var(--ease)}
+.fan img:nth-child(1){left:0;top:46px;transform:rotate(-12deg)}
+.fan img:nth-child(2){left:62px;top:8px;transform:rotate(-1deg);z-index:2}
+.fan img:nth-child(3){left:124px;top:40px;transform:rotate(11deg)}
+.tile:hover .fan img:nth-child(1){transform:rotate(-17deg) translate(-16px,-6px)}
+.tile:hover .fan img:nth-child(2){transform:rotate(1deg) translateY(-16px)}
+.tile:hover .fan img:nth-child(3){transform:rotate(16deg) translate(16px,-6px)}
+.t-offer>*:not(.fan){position:relative;z-index:3;max-width:52%}
+.t-offer .fan{transform:scale(.82);transform-origin:bottom right;right:14px}
+.t-offer h2{max-width:none}
+.mini{position:absolute;top:16px;right:16px;width:118px;height:96px;pointer-events:none;transform:scale(.85);transform-origin:top right}
+.mini img{position:absolute;width:64px;height:80px;object-fit:cover;border-radius:10px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45);transition:transform .9s var(--ease)}
+.mini img:nth-child(1){right:44px;top:10px;transform:rotate(-10deg)}
+.mini img:nth-child(2){right:22px;top:2px;transform:rotate(2deg);z-index:2}
+.mini img:nth-child(3){right:0;top:12px;transform:rotate(12deg)}
+.tile:hover .mini img:nth-child(1){transform:rotate(-16deg) translateX(-10px)}
+.tile:hover .mini img:nth-child(3){transform:rotate(18deg) translateX(10px)}
+.t-video .ph{background:#3b1670 url(img/work/04_1.jpg) center/cover}
+.t-video .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(106,31,176,.25) 0%,rgba(21,13,38,.85) 100%);transition:opacity .8s var(--ease)}
+.t-video .ph>*{position:relative}
+.t-video:hover .ph::before{opacity:.75}
+.svc .fan{right:18px;bottom:-60px;transform:scale(.8);transform-origin:bottom right}
+.svc.has-fan>*:not(.fan){position:relative;z-index:3;max-width:54%}
+@media (max-width:620px){
+  .t-offer .fan,.mini{display:none}
+  .t-offer>*:not(.fan){max-width:100%}
+  .svc.has-fan>*:not(.fan){max-width:100%}.svc .fan{display:none}
+}
 
 /* sections */
 section{padding:70px 0 0}
@@ -252,6 +284,7 @@ footer nav a:hover{color:var(--violet)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
+  .t-offer li{opacity:1!important}
 }
 </style>
 </head>
@@ -286,6 +319,7 @@ footer nav a:hover{color:var(--violet)}
           <h2>Розбір вашого Instagram, сайту й реклами</h2>
           <ul><li>3 речі, які варто змінити вже зараз</li><li>Ідеї креативів і офера для вас</li></ul>
           <a class="btn mint" href="#lead" data-service="Ще не знаю — потрібен розбір">Хочу розбір <span class="arr" aria-hidden="true">→</span></a>
+          <div class="fan" aria-hidden="true"><img src="img/work/03_2.jpg" alt="" loading="lazy"><img src="img/work/02_1.jpg" alt=""><img src="img/work/09_1.jpg" alt="" loading="lazy"></div>
         </div>
 
         <a class="tile c3 t-video" href="#lead" data-service="Рекламні креативи" id="vTile" aria-label="Приклад креативу — замовити такі">
@@ -308,6 +342,7 @@ footer nav a:hover{color:var(--violet)}
 
         <a class="tile c3 t-price" href="#prices">
           <span class="label">Ціни</span>
+          <span class="mini" aria-hidden="true"><img src="img/work/05_1.jpg" alt="" loading="lazy"><img src="img/work/07_1.jpg" alt="" loading="lazy"><img src="img/work/08_1.jpg" alt="" loading="lazy"></span>
           <div><div class="sum">від <span id="pNum">3 000</span> ₴</div><span>Подивитись пакети →</span></div>
         </a>
 
@@ -342,8 +377,8 @@ footer nav a:hover{color:var(--violet)}
       <div class="bento rv">
         <div class="tile c7 svc dark"><span class="n">01</span><h3>Сайти й лендінги</h3>
           <p>Сторінка, яка пояснює цінність і збирає заявки. З формою, пікселем і аналітикою з першого дня.</p><span class="tags"><span>Лендінг</span><span>Форма + CRM</span><span>Піксель, GA4</span></span><a class="btn mint" href="#lead" data-service="Сайт або лендінг">Замовити це →</a></div>
-        <div class="tile c5 svc"><span class="n">02</span><h3>Контент</h3>
-          <p>Каруселі й Reels, які зберігають і пересилають. Теми — з реальних питань ваших клієнтів.</p><span class="tags"><span>Каруселі</span><span>Reels</span><span>Сценарії</span></span><a class="btn" href="#lead" data-service="Контент (каруселі, Reels)">Замовити це →</a></div>
+        <div class="tile c5 svc has-fan"><span class="n">02</span><h3>Контент</h3>
+          <p>Каруселі й Reels, які зберігають і пересилають. Теми — з реальних питань ваших клієнтів.</p><span class="tags"><span>Каруселі</span><span>Reels</span><span>Сценарії</span></span><a class="btn" href="#lead" data-service="Контент (каруселі, Reels)">Замовити це →</a><div class="fan" aria-hidden="true"><img src="img/work/06_1.jpg" alt="" loading="lazy"><img src="img/work/03_1.jpg" alt="" loading="lazy"><img src="img/work/02_2.jpg" alt="" loading="lazy"></div></div>
         <div class="tile c4 svc violet"><span class="n">03</span><h3>Рекламні креативи</h3>
           <p>Ролики й банери з кількома варіантами перших секунд, щоб тест швидко показав, який хук зупиняє людей.</p><span class="tags"><span>Монтаж</span><span>UGC</span><span>Банери</span></span><a class="btn mint" href="#lead" data-service="Рекламні креативи">Замовити це →</a></div>
         <div class="tile c4 svc"><span class="n">04</span><h3>Реклама в Meta</h3>
