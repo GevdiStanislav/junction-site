@@ -80,19 +80,6 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em}
 .t-clock svg{flex:none}
 .t-clock b{display:block;font-size:20px;line-height:1.2}
 .t-clock span{color:var(--muted);font-size:14px}
-.t-ba{padding:0;min-height:300px;user-select:none}
-.ba-side{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-.ba-side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba-side .txt{position:relative}
-.ba-before{background:#d9d3e0;color:var(--muted)}
-.ba-after{background:var(--ink);color:#fff;clip-path:inset(0 0 0 50%)}
-.ba-after .txt{text-align:right;align-self:flex-end}
-.ba-side b{display:block;font-size:22px;color:inherit}
-.ba-after b{color:var(--mint)}
-.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--mint);z-index:2;pointer-events:none}
-.ba-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--mint);display:grid;place-items:center;z-index:2;pointer-events:none;font-weight:800}
-.t-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
-.t-ba .tag{position:absolute;top:18px;left:18px;z-index:2;background:#fff;color:var(--ink);font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px}
 .t-slots .dots{display:flex;gap:8px;margin:12px 0 8px}
 .t-slots .dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--ink)}
 .t-slots .dots i.taken{background:var(--ink)}
@@ -218,7 +205,7 @@ footer nav a:hover{color:var(--violet)}
   .r2{grid-row:auto}
   .tile{padding:22px;min-height:140px}
   .t-title{order:1}.t-video{order:2;grid-column:span 2!important;min-height:220px}.t-offer{order:3}
-  .t-clock{order:4}.t-slots{order:5}.t-ba{order:6;min-height:260px}.t-price{order:7}.t-flip{order:8;min-height:170px}.t-7{order:9}.t-tags{order:10}
+  .t-clock{order:4}.t-slots{order:5}.t-price{order:7}.t-flip{order:8;min-height:170px}.t-7{order:9}.t-tags{order:10}
   .t-clock{flex-direction:column;align-items:flex-start;gap:10px}
   .t-clock svg{width:44px;height:44px}
   .tl{grid-template-columns:1fr 1fr;row-gap:18px}.tl::before{display:none}
@@ -226,7 +213,6 @@ footer nav a:hover{color:var(--violet)}
   .t-video{cursor:pointer}.cursor{display:none}
   .pr .foot{flex-direction:column;align-items:flex-start}
   .t-price .sum{font-size:24px;white-space:nowrap}
-  .ba-side .txt{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -276,15 +262,6 @@ footer nav a:hover{color:var(--violet)}
         <div class="tile c3 t-clock">
           <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#150d26" stroke-width="4"/><line id="hH" x1="32" y1="32" x2="32" y2="18" stroke="#150d26" stroke-width="4" stroke-linecap="round"/><line id="hM" x1="32" y1="32" x2="32" y2="11" stroke="#6a1fb0" stroke-width="3" stroke-linecap="round"/><line id="hS" x1="32" y1="36" x2="32" y2="8" stroke="#52c98f" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#150d26"/></svg>
           <div><b>Відповідаємо протягом дня</b><span>Залиште заявку — і вже сьогодні отримаєте відповідь</span></div>
-        </div>
-
-        <div class="tile c6 r2 t-ba">
-          <span class="tag">Тягніть ↔</span>
-          <div class="ba-side ba-before"><video src="img/before.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.remove()"></video><div class="txt"><b>Було</b>Нудний початок, без субтитрів</div></div>
-          <div class="ba-side ba-after" id="baAfter"><video src="img/after.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.remove()"></video><div class="txt"><b>Стало</b>Хук, субтитри й заклик до дії</div></div>
-          <div class="ba-line" id="baLine"></div>
-          <div class="ba-knob" id="baKnob" aria-hidden="true">↔</div>
-          <input type="range" id="baRange" min="0" max="100" value="50" step="1" aria-label="Порівняти креатив до і після монтажу">
         </div>
 
         <div class="tile c3 mint-t t-slots">
@@ -521,11 +498,6 @@ footer nav a:hover{color:var(--violet)}
   for (var i = 0; i < SLOTS_TOTAL; i++) { var el = document.createElement("i"); if (i < taken) el.className = "taken"; dots.appendChild(el); }
   var word = SLOTS_LEFT === 1 ? "місце" : (SLOTS_LEFT >= 2 && SLOTS_LEFT <= 4 ? "місця" : "місць");
   document.getElementById("slotText").textContent = SLOTS_LEFT > 0 ? "Залишилось " + SLOTS_LEFT + " " + word : "Місця закінчились, запис на наступний місяць";
-
-  // before / after slider
-  var rng = document.getElementById("baRange");
-  function ba() { var v = rng.value; document.getElementById("baAfter").style.clipPath = "inset(0 0 0 " + v + "%)"; document.getElementById("baLine").style.left = v + "%"; document.getElementById("baKnob").style.left = v + "%"; }
-  rng.addEventListener("input", ba); ba();
 
   // video tile: "▶ дивитись" cursor follows the mouse
   var vt = document.getElementById("vTile"), vc = document.getElementById("vCur");
