@@ -10,449 +10,424 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Light, calm, premium: warm paper background, ink text, one violet and one green accent.
-   Headlines in Manrope ExtraBold; the key word sits on a Russo One "chip", same as the Instagram posts. */
+/* Bento: the whole site is built from tiles of different sizes on warm paper.
+   Ink and white tiles, one violet and one green accent. Tiles "breathe" on hover. */
 :root{
-  --bg:#f6f4f0; --paper:#ffffff; --ink:#150d26; --muted:#5e5671; --line:#e5e0e9;
-  --violet:#6a1fb0; --violet-2:#4b0082; --mint:#52c98f; --mint-ink:#0f3d27;
+  --bg:#f3f0eb; --tile:#ffffff; --ink:#150d26; --muted:#5e5671; --line:#e5e0e9; --soft:#ece7f3;
+  --violet:#6a1fb0; --mint:#52c98f; --mint-ink:#0f3d27;
   --display:"Russo One","Arial Black",sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif;
-  --r:22px; color-scheme:light;
+  --r:28px; --gap:12px; --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-::selection{background:var(--mint);color:var(--ink)}
-
-/* header */
-.top{position:sticky;top:0;z-index:50;background:rgba(246,244,240,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.scrolled{border-bottom-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.brand{font-family:var(--display);font-size:24px;text-decoration:none;letter-spacing:.3px}
-.brand i{font-style:normal;color:var(--violet)}
-.top nav{display:flex;align-items:center;gap:28px}
-.top nav a:not(.btn){text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s}
-.top nav a:not(.btn):hover{color:var(--ink)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
-.btn:hover{background:var(--violet);border-color:var(--violet)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.small{padding:10px 18px;font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em}
+.chip{display:inline-block;font-family:var(--display);font-weight:400;letter-spacing:0;background:var(--mint);color:var(--ink);padding:0 .25em .06em;border-radius:.2em;line-height:1.12}
+.chip.v{background:var(--violet);color:#fff}
+.label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;border:0;background:var(--ink);color:#fff;cursor:pointer;transition:background .2s,transform .25s var(--ease)}
+.btn:hover{background:var(--violet)}
+.btn.mint{background:var(--mint);color:var(--ink)}
+.btn.mint:hover{background:#fff}
 .btn .arr{transition:transform .25s}
 .btn:hover .arr{transform:translateX(4px)}
 .btn:disabled{opacity:.6;cursor:wait}
 
-/* type */
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em}
-h1{font-size:clamp(44px,7.4vw,96px);line-height:1.02}
-h2{font-size:clamp(34px,4.6vw,58px);line-height:1.08}
-h3{font-size:22px;line-height:1.25}
-.chip{display:inline-block;font-family:var(--display);font-weight:400;letter-spacing:0;background:var(--mint);color:var(--ink);padding:.02em .28em .1em;border-radius:.22em;line-height:1.1}
-.chip.v{background:var(--violet);color:#fff}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
-.eyebrow::before{content:"";width:26px;height:2px;background:var(--violet)}
-.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:600px}
-section{padding:120px 0}
-.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
-.sec-head p{color:var(--muted);margin:0;max-width:460px;justify-self:end}
+/* header */
+.top{position:sticky;top:0;z-index:40;padding:12px 0}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:8px 8px 8px 22px}
+.brand{font-family:var(--display);font-size:22px;text-decoration:none}
+.brand i,.big i{font-style:normal;color:var(--violet)}
+.top nav{display:flex;align-items:center;gap:24px}
+.top nav a:not(.btn){text-decoration:none;font-weight:700;font-size:14px;color:var(--muted)}
+.top nav a:not(.btn):hover{color:var(--ink)}
 
-/* hero */
-.hero{padding:90px 0 70px;position:relative;overflow:hidden}
-.hero .rot{display:inline-grid;vertical-align:bottom}
-.hero .rot span{grid-area:1/1;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
-.hero .rot span:not(.on){opacity:0;transform:translateY(40%)}
-.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:60px;align-items:end;margin-top:44px}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.offer{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative}
-.offer .tag{position:absolute;top:-14px;left:26px;background:var(--mint);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
-.offer h3{font-size:24px;margin-bottom:14px}
-.offer ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;color:var(--muted)}
-.offer li{display:flex;gap:12px}
-.offer li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23150d26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
-.trail{position:absolute;inset:0;pointer-events:none;z-index:0}
-.hero .wrap{position:relative;z-index:1}
+/* bento grid + breathing tiles */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:var(--gap)}
+.tile{position:relative;background:var(--tile);border-radius:var(--r);padding:26px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .3s;text-decoration:none;color:inherit}
+@media (hover:hover){
+  .bento:hover .tile{transform:scale(.985)}
+  .bento .tile:hover{transform:scale(1.02);z-index:2;box-shadow:0 18px 40px -22px rgba(21,13,38,.35)}
+}
+.dark{background:var(--ink);color:#fff}
+.violet{background:var(--violet);color:#fff}
+.mint-t{background:var(--mint);color:var(--ink)}
+.soft{background:var(--soft)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}
+.r2{grid-row:span 2}
 
-/* pains strip */
-.pains{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pain{padding:34px 30px 34px 0}
-.pain+.pain{padding-left:30px;border-left:1px solid var(--line)}
-.pain q{display:block;font-weight:800;font-size:20px;quotes:"«" "»";margin-bottom:8px}
-.pain p{margin:0;color:var(--muted);font-size:15px}
+/* hero tiles */
+.t-title{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.t-title h1{font-size:clamp(40px,5.4vw,76px);line-height:1.04}
+.rot{display:inline-grid;vertical-align:bottom}
+.rot span{grid-area:1/1;transition:opacity .45s,transform .45s var(--ease)}
+.rot span:not(.on){opacity:0;transform:translateY(40%)}
+.t-title p{margin:0;color:var(--muted);font-size:17px;max-width:440px}
+.t-offer h2{font-size:26px;margin:8px 0 12px}
+.t-offer ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;color:#cfc6e3;font-size:15px}
+.t-offer li::before{content:"✓";color:var(--mint);font-weight:800;margin-right:10px}
+.t-offer .label{color:var(--mint)}
+.t-video{padding:0;background:#2a2042;color:#fff;cursor:none;min-height:150px;display:block}
+.t-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.t-video .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:var(--violet)}
+.t-video .ph b{font-size:18px}
+.cursor{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--mint);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;pointer-events:none;transform:scale(0);transition:transform .25s var(--ease);z-index:3}
+.t-video:hover .cursor{transform:scale(1)}
+.t-clock{display:flex;gap:18px;align-items:center}
+.t-clock svg{flex:none}
+.t-clock b{display:block;font-size:20px;line-height:1.2}
+.t-clock span{color:var(--muted);font-size:14px}
+.t-ba{padding:0;min-height:300px;user-select:none}
+.ba-side{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.ba-side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-side .txt{position:relative}
+.ba-before{background:#d9d3e0;color:var(--muted)}
+.ba-after{background:var(--ink);color:#fff;clip-path:inset(0 0 0 50%)}
+.ba-after .txt{text-align:right;align-self:flex-end}
+.ba-side b{display:block;font-size:22px;color:inherit}
+.ba-after b{color:var(--mint)}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--mint);z-index:2;pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--mint);display:grid;place-items:center;z-index:2;pointer-events:none;font-weight:800}
+.t-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.t-ba .tag{position:absolute;top:18px;left:18px;z-index:2;background:#fff;color:var(--ink);font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px}
+.t-slots .dots{display:flex;gap:8px;margin:12px 0 8px}
+.t-slots .dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--ink)}
+.t-slots .dots i.taken{background:var(--ink)}
+.t-slots b{font-size:20px;display:block}
+.t-price{display:flex;flex-direction:column;justify-content:space-between}
+.t-price .sum{font-family:var(--display);font-size:clamp(30px,3vw,40px);line-height:1}
+.t-price span{color:var(--muted);font-weight:700}
+.t-7 h3{font-size:20px;margin-bottom:22px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.tl::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:3px;background:var(--line)}
+.tl div{position:relative;font-size:14px;color:var(--muted)}
+.tl div::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--violet);margin-bottom:10px;box-shadow:0 0 0 5px var(--tile)}
+.tl div:last-child::before{background:var(--mint)}
+.tl b{display:block;color:var(--ink);font-size:15px}
+.t-tags{display:flex;flex-wrap:wrap;align-content:center;gap:10px}
+.t-tags .label{width:100%;margin-bottom:4px}
+.t-tags a{text-decoration:none;font-weight:800;font-size:17px;padding:12px 20px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);transition:background .2s,color .2s}
+.t-tags a:hover{background:var(--ink);color:#fff}
+.t-flip{padding:0;perspective:900px;background:transparent;display:block}
+.flip-in{position:absolute;inset:0;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.t-flip:hover .flip-in,.t-flip:focus-visible .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r);padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.face.front{background:var(--violet);color:#fff}
+.face.front .sum{font-family:var(--display);font-size:46px;line-height:1}
+.face.back{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:15px}
+.face.back b{color:var(--mint)}
 
-/* services: numbered rows that open */
-.svc-list{border-top:1px solid var(--ink)}
-.svc{border-bottom:1px solid var(--line)}
-.svc button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:28px 0;cursor:pointer}
-.svc button:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:8px}
-.svc .n{font-family:var(--display);color:var(--violet);font-size:18px}
-.svc .t{font-weight:800;font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.svc button:hover .t{transform:translateX(10px)}
-.svc .pm{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:background .2s,transform .35s}
-.svc .pm svg{transition:transform .35s}
-.svc.open .pm{background:var(--ink);color:#fff}
-.svc.open .pm svg{transform:rotate(45deg)}
-.svc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
-.svc.open .body{grid-template-rows:1fr}
-.svc .body>div{overflow:hidden}
-.svc .inner{display:grid;grid-template-columns:70px 1fr auto;gap:20px;padding:0 0 30px}
-.svc .inner p{margin:0;color:var(--muted);max-width:560px;font-size:18px}
-.svc .tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start;justify-content:flex-end;max-width:360px}
-.svc .tags span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+/* sections */
+section{padding:70px 0 0}
+.hero{padding:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:0 0 22px}
+.head h2{font-size:clamp(32px,4vw,52px);line-height:1.08}
+.head p{margin:0;color:var(--muted);max-width:420px}
+
+/* services tiles */
+.svc{cursor:pointer;display:flex;flex-direction:column;gap:12px;text-align:left;border:0;font:inherit}
+.svc .n{font-family:var(--display);font-size:15px;color:var(--violet)}
+.svc.dark .n,.svc.violet .n{color:var(--mint)}
+.svc h3{font-size:clamp(22px,2vw,28px)}
+.svc .pl{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;display:grid;place-items:center;font-weight:800;transition:transform .35s var(--ease)}
+.svc.open .pl{transform:rotate(45deg)}
+.svc .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.svc.open .more{grid-template-rows:1fr}
+.svc .more>span{overflow:hidden;display:block}
+.svc .more p{margin:0 0 12px;opacity:.85}
+.svc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.svc .tags span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor}
 
 /* prices */
-.prices{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.price{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:24px;align-items:center;padding:26px 32px;border-bottom:1px solid var(--line);transition:background .2s}
-.price:hover{background:#faf8fc}
-.price h3{font-size:20px}
-.price p{margin:0;color:var(--muted);font-size:15px}
-.price .sum{font-family:var(--display);font-size:24px;white-space:nowrap;text-align:right}
-.price .sum small{display:block;font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted)}
-.price.hot{background:var(--ink);color:#fff;border-bottom:0}
-.price.hot p,.price.hot .sum small{color:#cfc6e3}
-.price.hot .sum{color:var(--mint)}
-.badge{display:inline-block;margin-left:8px;background:var(--mint);color:var(--ink);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;vertical-align:middle}
-.price-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.price-rules div{padding:22px 24px;border-radius:var(--r);border:1px dashed #cfc7d8;color:var(--muted);font-size:15px}
-.price-rules b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.pr{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.pr h3{font-size:21px}
+.pr p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.pr.dark p{color:#cfc6e3}
+.pr .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pr .sum{font-family:var(--display);font-size:26px;line-height:1}
+.pr .sum small{display:block;font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+.pr.dark .sum{color:var(--mint)}
+.pr.dark .sum small{color:#cfc6e3}
+.pr .btn{padding:10px 18px;font-size:14px}
+.badge{display:inline-block;margin-left:6px;background:var(--mint);color:var(--ink);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;vertical-align:middle}
+.rule{font-size:14px;color:var(--muted)}
+.rule b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
-/* lead form */
-.lead-sec{background:var(--ink);color:#fff;border-radius:36px;margin:0 16px;padding:100px 0}
-.lead-sec .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
-.lead-sec .eyebrow{color:#cfc6e3}
-.lead-sec .eyebrow::before{background:var(--mint)}
-.lead-sec .side p{color:#cfc6e3;font-size:18px}
-.gets{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.gets li{display:flex;gap:14px;font-weight:700}
-.gets li span{flex:none;font-family:var(--display);color:var(--mint)}
-form{display:grid;gap:16px;background:#1f1633;border-radius:28px;padding:32px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:grid;gap:8px;font-size:14px;font-weight:700;color:#e8e2f4}
-.opt{color:#9d92b8;font-weight:600}
-input,select,textarea{font:inherit;font-size:16px;color:#fff;background:#2a2042;border:1.5px solid #3a2f55;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,background .2s;width:100%}
-input::placeholder,textarea::placeholder{color:#8a7fa6}
-input:focus,select:focus,textarea:focus{border-color:var(--mint);background:#30254b}
-textarea{min-height:96px;resize:vertical}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc6e3' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
-form .btn{justify-content:center;background:var(--mint);border-color:var(--mint);color:var(--ink);padding:18px}
-form .btn:hover{background:#fff;border-color:#fff}
-.consent{margin:0;font-size:13px;color:#9d92b8}
-.consent a{color:#cfc6e3}
+/* lead */
+.lead-side h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08;margin:10px 0 14px}
+.lead-side p{color:#cfc6e3;margin:0 0 20px}
+.lead-side .label{color:var(--mint)}
+.gets{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:700}
+.gets span{font-family:var(--display);color:var(--mint);margin-right:10px}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:7px;font-size:14px;font-weight:700}
+.opt{color:var(--muted);font-weight:600}
+input:not([type=range]),select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:16px;padding:13px 16px;outline:none;width:100%;transition:border-color .2s,background .2s}
+input:not([type=range]):focus,select:focus,textarea:focus{border-color:var(--violet);background:#fff}
+textarea{min-height:90px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23150d26' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
+form .btn{justify-content:center;padding:17px}
+.consent{margin:0;font-size:13px;color:var(--muted)}
 .form-msg{margin:0;font-weight:700;min-height:1em}
-.form-msg.ok{color:var(--mint)}
-.form-msg.err{color:#ff9bb0}
+.form-msg.ok{color:#1c8a57}
+.form-msg.err{color:#c0334d}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-
-/* calculator */
-.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:40px}
-.calc .budget{font-family:var(--display);font-size:clamp(40px,5vw,64px);line-height:1;margin:14px 0 24px}
-input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;border:0;padding:0;height:28px}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--violet) var(--p,30%),var(--line) var(--p,30%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
-input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--violet)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);border:5px solid var(--mint);margin-top:-11px;cursor:grab}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:5px solid var(--mint);cursor:grab}
-input[type=range]:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:8px}
-.calc small{color:var(--muted);display:block;margin-top:18px;font-size:13px}
-.funnel{display:grid;gap:10px}
-.fstep{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:16px}
-.fstep .lab{font-weight:800}
-.fstep .lab em{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
-.fbar{height:46px;border-radius:12px;background:#f1edf5;overflow:hidden}
-.fbar i{display:block;height:100%;border-radius:12px;background:var(--violet);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.fstep:nth-child(2) .fbar i{background:#8a4fd0}
-.fstep:nth-child(3) .fbar i{background:var(--mint)}
-.fstep:nth-child(4) .fbar i{background:var(--ink)}
-.fstep .val{font-family:var(--display);font-size:22px;min-width:110px;text-align:right}
+.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(82,201,143,.9)}100%{box-shadow:0 0 0 18px rgba(82,201,143,0)}}
 
 /* process */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.steps li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;counter-increment:s;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s}
-.steps li:hover{transform:translateY(-6px);border-color:var(--violet)}
-.steps li::before{content:"0" counter(s);font-family:var(--display);color:var(--violet);font-size:18px;display:block;margin-bottom:34px}
-.steps .time{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#efe9f6;color:var(--violet);padding:4px 10px;border-radius:999px;margin-bottom:12px}
-.steps p{margin:8px 0 0;color:var(--muted);font-size:15px}
-
-/* why + who */
-.why{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink)}
-.why article{padding:34px 34px 34px 0;border-bottom:1px solid var(--line)}
-.why article:nth-child(even){padding-left:34px;border-left:1px solid var(--line)}
-.why p{margin:10px 0 0;color:var(--muted)}
-.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.who span{border:1.5px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;transition:background .2s,color .2s}
-.who span:hover{background:var(--ink);color:#fff}
+.step .n{font-family:var(--display);font-size:15px;color:var(--violet);display:block;margin-bottom:40px}
+.step .time{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--soft);color:var(--violet);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.step h3{font-size:21px}
+.step p{margin:8px 0 0;color:var(--muted);font-size:14px}
 
 /* faq */
-.faq{border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-weight:800;font-size:20px}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:800;font-size:18px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--display);font-size:26px;color:var(--violet);transition:transform .3s}
+.faq summary::after{content:"+";font-family:var(--display);font-size:24px;color:var(--violet);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{margin:0 0 26px;color:var(--muted);max-width:720px}
+.faq p{margin:0 0 20px;color:var(--muted)}
 
 /* footer */
-footer{padding:80px 0 40px}
-footer .big{font-family:var(--display);font-size:clamp(64px,15vw,210px);line-height:.85;letter-spacing:-.01em;color:var(--ink);margin:0 0 40px;user-select:none}
-footer .big i{font-style:normal;color:var(--violet)}
-footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:24px}
-footer nav{display:flex;gap:24px;flex-wrap:wrap}
-footer nav a{text-decoration:none;font-weight:700;color:var(--ink)}
+footer{padding:70px 0 30px}
+.big{font-family:var(--display);font-size:clamp(70px,16vw,230px);line-height:.85;margin:0 0 24px;user-select:none}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{text-decoration:none;font-weight:800;color:var(--ink)}
 footer nav a:hover{color:var(--violet)}
 
-/* reveal on scroll */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-@media (max-width:900px){
-  section{padding:84px 0}
+@media (max-width:1000px){
+  .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .c3{grid-column:span 3}.c4,.c5,.c6,.c7,.c8,.c9{grid-column:span 6}
   .top nav a:not(.btn){display:none}
-  .hero-grid,.sec-head,.lead-sec .wrap,.calc{grid-template-columns:1fr}
-  .sec-head p{justify-self:start}
-  .pains{grid-template-columns:1fr}
-  .pain,.pain+.pain{padding:24px 0;border-left:0}
-  .pain+.pain{border-top:1px solid var(--line)}
-  .steps{grid-template-columns:1fr 1fr}
-  .price{grid-template-columns:1fr;gap:8px;padding:24px}
-  .price .sum{text-align:left}
-  .price-rules{grid-template-columns:1fr}
-  .why{grid-template-columns:1fr}
-  .why article,.why article:nth-child(even){padding:26px 0;border-left:0}
-  .svc .inner{grid-template-columns:1fr;padding-left:0}
-  .svc .inner>span{display:none}
-  .svc .tags{justify-content:flex-start}
-  .lead-sec{margin:0;border-radius:28px;padding:72px 0}
+  .head{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:560px){
-  .wrap{padding:0 20px}
-  .row2,.steps{grid-template-columns:1fr}
-  .svc button{grid-template-columns:44px 1fr auto;gap:12px}
-  .fstep{grid-template-columns:80px 1fr;}
-  .fstep .val{grid-column:2;text-align:left;margin-top:-6px}
-  form{padding:22px}
-  .calc{padding:26px}
+@media (max-width:620px){
+  .wrap{padding:0 12px}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+  .c3{grid-column:span 1}.c4,.c5,.c6,.c7,.c8,.c9{grid-column:span 2}
+  .r2{grid-row:auto}
+  .tile{padding:22px;min-height:140px}
+  .t-title{order:1}.t-video{order:2;grid-column:span 2!important;min-height:220px}.t-offer{order:3}
+  .t-clock{order:4}.t-slots{order:5}.t-ba{order:6;min-height:260px}.t-price{order:7}.t-flip{order:8;min-height:170px}.t-7{order:9}.t-tags{order:10}
+  .t-clock{flex-direction:column;align-items:flex-start;gap:10px}
+  .t-clock svg{width:44px;height:44px}
+  .tl{grid-template-columns:1fr 1fr;row-gap:18px}.tl::before{display:none}
+  .row2{grid-template-columns:1fr}
+  .t-video{cursor:pointer}.cursor{display:none}
+  .pr .foot{flex-direction:column;align-items:flex-start}
+  .t-price .sum{font-size:24px;white-space:nowrap}
+  .ba-side .txt{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none!important;scroll-behavior:auto!important}
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<header class="top" id="topbar">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Junction Agency — на початок">Junction<i>.</i></a>
-    <nav aria-label="Розділи">
-      <a href="#services">Послуги</a>
-      <a href="#prices">Ціни</a>
-      <a href="#calc">Калькулятор</a>
-      <a href="#process">Як працюємо</a>
-      <a href="#faq">Питання</a>
-      <a class="btn small" href="#lead">Безкоштовний розбір</a>
-    </nav>
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Junction Agency — на початок">Junction<i>.</i></a>
+      <nav aria-label="Розділи">
+        <a href="#services">Послуги</a>
+        <a href="#prices">Ціни</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#faq">Питання</a>
+        <a class="btn" href="#lead" data-service="Ще не знаю — потрібен розбір">Розбір</a>
+      </nav>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <canvas class="trail" id="trail" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="eyebrow">Junction Agency</p>
-      <h1>Більше <span class="rot" aria-live="off"><span class="chip on">заявок</span><span class="chip" aria-hidden="true">клієнтів</span><span class="chip" aria-hidden="true">продажів</span></span><br>для вашого бізнесу</h1>
-      <div class="hero-grid">
-        <div>
-          <p class="lead">Сайт, контент, рекламні креативи й реклама в Meta в одних руках. Результат рахуємо в заявках і їхній ціні, а не в лайках.</p>
-          <div class="cta">
-            <a class="btn" href="#lead">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="#prices">Подивитись ціни</a>
+      <div class="bento">
+        <div class="tile c6 r2 t-title">
+          <span class="label">Junction Agency</span>
+          <h1>Більше <span class="rot"><span class="chip on">заявок</span><span class="chip" aria-hidden="true">клієнтів</span><span class="chip" aria-hidden="true">продажів</span></span> для вашого бізнесу</h1>
+          <p>Сайт, контент, рекламні креативи й реклама в Meta в одних руках. Результат рахуємо в заявках і їхній ціні, а не в лайках.</p>
+        </div>
+
+        <div class="tile c6 dark t-offer">
+          <span class="label">Безкоштовно</span>
+          <h2>Розбір вашого Instagram, сайту й реклами</h2>
+          <ul><li>3 речі, які варто змінити вже зараз</li><li>Ідеї креативів і офера для вас</li></ul>
+          <a class="btn mint" href="#lead" data-service="Ще не знаю — потрібен розбір">Хочу розбір <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+
+        <a class="tile c3 t-video" href="#lead" data-service="Рекламні креативи" id="vTile" aria-label="Приклад креативу — замовити такі">
+          <div class="ph"><span class="label" style="color:#e8dcff">Креатив</span><b>Ролики, які зупиняють палець</b></div>
+          <video src="img/creative.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.remove()"></video>
+          <span class="cursor" id="vCur">▶ дивитись</span>
+        </a>
+
+        <div class="tile c3 t-clock">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#150d26" stroke-width="4"/><line id="hH" x1="32" y1="32" x2="32" y2="18" stroke="#150d26" stroke-width="4" stroke-linecap="round"/><line id="hM" x1="32" y1="32" x2="32" y2="11" stroke="#6a1fb0" stroke-width="3" stroke-linecap="round"/><line id="hS" x1="32" y1="36" x2="32" y2="8" stroke="#52c98f" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#150d26"/></svg>
+          <div><b>Відповідаємо протягом дня</b><span>Залиште заявку — і вже сьогодні отримаєте відповідь</span></div>
+        </div>
+
+        <div class="tile c6 r2 t-ba">
+          <span class="tag">Тягніть ↔</span>
+          <div class="ba-side ba-before"><video src="img/before.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.remove()"></video><div class="txt"><b>Було</b>Нудний початок, без субтитрів</div></div>
+          <div class="ba-side ba-after" id="baAfter"><video src="img/after.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.remove()"></video><div class="txt"><b>Стало</b>Хук, субтитри й заклик до дії</div></div>
+          <div class="ba-line" id="baLine"></div>
+          <div class="ba-knob" id="baKnob" aria-hidden="true">↔</div>
+          <input type="range" id="baRange" min="0" max="100" value="50" step="1" aria-label="Порівняти креатив до і після монтажу">
+        </div>
+
+        <div class="tile c3 mint-t t-slots">
+          <span class="label" style="color:var(--mint-ink)" id="slotMonth">Цього місяця</span>
+          <div class="dots" id="slotDots" aria-hidden="true"></div>
+          <b id="slotText">Залишилось 2 місця</b>
+          <span style="font-size:14px">Беремо лише 3 нові проєкти на місяць</span>
+        </div>
+
+        <a class="tile c3 t-price" href="#prices">
+          <span class="label">Ціни</span>
+          <div><div class="sum">від 3 000 ₴</div><span>Подивитись пакети →</span></div>
+        </a>
+
+        <div class="tile c6 t-7">
+          <h3>Що зробимо за перші <span class="chip">7 днів</span></h3>
+          <div class="tl">
+            <div><b>День 1</b>Розбір</div>
+            <div><b>День 2–3</b>Стратегія й офер</div>
+            <div><b>День 4–6</b>Креативи й сайт</div>
+            <div><b>День 7</b>Запуск реклами</div>
           </div>
         </div>
-        <aside class="offer rv">
-          <span class="tag">Безкоштовно</span>
-          <h3>Розбір вашого Instagram, сайту й реклами</h3>
-          <ul>
-            <li>3 конкретні речі, які варто змінити вже зараз</li>
-            <li>Ідеї креативів і офера для вашого бізнесу</li>
-            <li>Чесна оцінка: чи потрібна вам реклама зараз</li>
-          </ul>
-          <a class="btn small" href="#lead">Хочу розбір <span class="arr" aria-hidden="true">→</span></a>
-        </aside>
+
+        <div class="tile c9 t-tags">
+          <span class="label">Що робимо</span>
+          <a href="#services" data-open="0">Сайти</a><a href="#services" data-open="1">Контент</a><a href="#services" data-open="2">Креативи</a><a href="#services" data-open="3">Meta Ads</a><a href="#services" data-open="4">Звіти</a>
+        </div>
+
+        <a class="tile c3 t-flip" href="#lead" data-service="Ще не знаю — потрібен розбір" aria-label="Знижка 50% для перших трьох клієнтів — залишити заявку">
+          <span class="flip-in">
+            <span class="face front"><span class="label" style="color:#e8dcff">Першим трьом</span><span class="sum">−50%</span></span>
+            <span class="face back"><span>В обмін на чесний відгук і дозвіл показати результати в кейсі.</span><b>Залишити заявку →</b></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
-
-  <div class="wrap">
-    <div class="pains rv">
-      <div class="pain"><q>Постимо регулярно, а заявок немає</q><p>Контент збирає лайки, але не веде людину до запису чи покупки.</p></div>
-      <div class="pain"><q>Реклама крутиться, але що вона дає?</q><p>Гроші списуються, а скільки заявок принесло кожне оголошення, ніхто не знає.</p></div>
-      <div class="pain"><q>Люди заходять на сайт і йдуть</q><p>Сторінка не відповідає на питання клієнта й не дає простого способу залишити заявку.</p></div>
-    </div>
-  </div>
 
   <section id="services">
     <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">Послуги</p><h2>Беріть одну послугу <span class="chip">або все</span> разом</h2></div>
-        <p>Кожну частину можна замовити окремо. Разом вони працюють сильніше: креатив зупиняє, сайт переконує, реклама приводить, а звіт показує, що спрацювало.</p>
+      <div class="head rv"><h2>Беріть одну послугу <span class="chip">або все</span> разом</h2><p>Креатив зупиняє, сайт переконує, реклама приводить, а звіт показує, що спрацювало.</p></div>
+      <div class="bento rv">
+        <div class="tile c7 svc dark" role="button" tabindex="0" aria-expanded="false"><span class="n">01</span><h3>Сайти й лендінги</h3><span class="pl" aria-hidden="true">+</span>
+          <span class="more"><span><p>Сторінка, яка пояснює цінність і збирає заявки. З формою, пікселем і аналітикою з першого дня.</p><span class="tags"><span>Лендінг</span><span>Форма + CRM</span><span>Піксель, GA4</span></span><a class="btn mint" href="#lead" data-service="Сайт або лендінг">Замовити це →</a></span></span></div>
+        <div class="tile c5 svc" role="button" tabindex="0" aria-expanded="false"><span class="n">02</span><h3>Контент</h3><span class="pl" aria-hidden="true">+</span>
+          <span class="more"><span><p>Каруселі й Reels, які зберігають і пересилають. Теми — з реальних питань ваших клієнтів.</p><span class="tags"><span>Каруселі</span><span>Reels</span><span>Сценарії</span></span><a class="btn" href="#lead" data-service="Контент (каруселі, Reels)">Замовити це →</a></span></span></div>
+        <div class="tile c4 svc violet" role="button" tabindex="0" aria-expanded="false"><span class="n">03</span><h3>Рекламні креативи</h3><span class="pl" aria-hidden="true">+</span>
+          <span class="more"><span><p>Ролики й банери з кількома варіантами перших секунд, щоб тест швидко показав, який хук зупиняє людей.</p><span class="tags"><span>Монтаж</span><span>UGC</span><span>Банери</span></span><a class="btn mint" href="#lead" data-service="Рекламні креативи">Замовити це →</a></span></span></div>
+        <div class="tile c4 svc" role="button" tabindex="0" aria-expanded="false"><span class="n">04</span><h3>Реклама в Meta</h3><span class="pl" aria-hidden="true">+</span>
+          <span class="more"><span><p>Instagram і Facebook: кабінет і піксель, аудиторії, тести, оптимізація. Бюджет ви платите напряму в Meta.</p><span class="tags"><span>Налаштування</span><span>A/B-тести</span></span><a class="btn" href="#lead" data-service="Реклама в Meta">Замовити це →</a></span></span></div>
+        <div class="tile c4 svc mint-t" role="button" tabindex="0" aria-expanded="false"><span class="n" style="color:var(--mint-ink)">05</span><h3>Звітність</h3><span class="pl" aria-hidden="true">+</span>
+          <span class="more"><span><p>Щотижня бачите, скільки заявок прийшло, по чому і з якого оголошення.</p><span class="tags"><span>UTM-мітки</span><span>Ціна заявки</span></span><a class="btn" href="#lead" data-service="Ще не знаю — потрібен розбір">Хочу так →</a></span></span></div>
       </div>
-      <div class="svc-list rv" id="svcList">
-        <div class="svc open">
-          <button aria-expanded="true"><span class="n">01</span><span class="t">Сайти й лендінги</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="body"><div><div class="inner"><span></span><p>Сторінка, яка пояснює цінність і збирає заявки. З формою, пікселем і аналітикою з першого дня.</p><div class="tags"><span>Лендінг</span><span>Форма + CRM</span><span>Піксель, GA4</span></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="head rv"><h2>Скільки це <span class="chip">коштує</span></h2><p>Точну вартість називаємо після безкоштовного розбору, коли зрозуміло обсяг роботи.</p></div>
+      <div class="bento rv">
+        <div class="tile c4 pr"><div><h3>Контент</h3><p>8 каруселей на місяць, тексти й дизайн, 1 коло правок</p></div><div class="foot"><div class="sum">від 3 000 ₴<small>на місяць</small></div><a class="btn" href="#lead" data-service="Контент (каруселі, Reels)">Обрати</a></div></div>
+        <div class="tile c4 pr"><div><h3>Креативи: монтаж</h3><p>5 рекламних креативів із ваших матеріалів + варіації хуків</p></div><div class="foot"><div class="sum">від 3 800 ₴<small>за пакет</small></div><a class="btn" href="#lead" data-service="Рекламні креативи">Обрати</a></div></div>
+        <div class="tile c4 pr"><div><h3>Креативи зі зйомкою</h3><p>Сценарій, UGC-зйомка й монтаж, 3–5 роликів</p></div><div class="foot"><div class="sum">від 9 000 ₴<small>за пакет</small></div><a class="btn" href="#lead" data-service="Рекламні креативи">Обрати</a></div></div>
+        <div class="tile c3 pr"><div><h3>Лендінг</h3><p>Одна сторінка під ваш офер: форма, піксель, аналітика</p></div><div class="foot"><div class="sum">від 7 000 ₴<small>разово</small></div><a class="btn" href="#lead" data-service="Сайт або лендінг">Обрати</a></div></div>
+        <div class="tile c3 pr"><div><h3>Сайт з логікою</h3><p>Кілька сторінок, CRM, сповіщення в Telegram</p></div><div class="foot"><div class="sum">від 15 000 ₴<small>після ТЗ</small></div><a class="btn" href="#lead" data-service="Сайт або лендінг">Обрати</a></div></div>
+        <div class="tile c3 pr"><div><h3>Реклама в Meta</h3><p>Налаштування, ведення, оптимізація, звіт щотижня</p></div><div class="foot"><div class="sum">від 6 000 ₴<small>на місяць</small></div><a class="btn" href="#lead" data-service="Реклама в Meta">Обрати</a></div></div>
+        <div class="tile c3 pr dark"><div><h3>Під ключ <span class="badge">вигідно</span></h3><p>Контент + креативи + реклама + звіт. Лендінг зі знижкою 50%</p></div><div class="foot"><div class="sum">від 10 000 ₴<small>на місяць</small></div><a class="btn mint" href="#lead" data-service="Junction під ключ">Обрати</a></div></div>
+        <div class="tile c4 soft rule"><b>Рекламний бюджет окремо</b>Ви платите його напряму в Meta зі своєї картки. Ми не тримаємо ваші гроші.</div>
+        <div class="tile c4 soft rule"><b>−50% для перших трьох клієнтів</b>В обмін на чесний відгук і дозвіл показати результати в кейсі.</div>
+        <div class="tile c4 soft rule"><b>Розбір безкоштовно</b>Покажемо, що покращити, навіть якщо ви вирішите не працювати з нами.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead">
+    <div class="wrap">
+      <div class="bento rv">
+        <div class="tile c5 dark lead-side">
+          <span class="label">Безкоштовний розбір</span>
+          <h2>Покажемо, де ви <span class="chip">втрачаєте</span> клієнтів</h2>
+          <p>Залиште заявку, і ми подивимося ваш Instagram, сайт і рекламу. Відповімо протягом дня.</p>
+          <ul class="gets">
+            <li><span>01</span>3 конкретні речі, які варто змінити вже зараз</li>
+            <li><span>02</span>Ідеї креативів і офера саме для вашого бізнесу</li>
+            <li><span>03</span>Чесна оцінка: чи потрібна вам реклама зараз</li>
+          </ul>
         </div>
-        <div class="svc">
-          <button aria-expanded="false"><span class="n">02</span><span class="t">Контент</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="body"><div><div class="inner"><span></span><p>Каруселі й Reels, які зберігають і пересилають. Теми беремо з реальних питань і страхів ваших клієнтів.</p><div class="tags"><span>Каруселі</span><span>Reels</span><span>Сценарії</span></div></div></div></div>
-        </div>
-        <div class="svc">
-          <button aria-expanded="false"><span class="n">03</span><span class="t">Рекламні креативи</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="body"><div><div class="inner"><span></span><p>Ролики й банери для реклами з кількома варіантами перших секунд. Так тест швидко показує, який хук зупиняє людей.</p><div class="tags"><span>Монтаж</span><span>UGC</span><span>Банери</span><span>Варіації хуків</span></div></div></div></div>
-        </div>
-        <div class="svc">
-          <button aria-expanded="false"><span class="n">04</span><span class="t">Реклама в Meta</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="body"><div><div class="inner"><span></span><p>Instagram і Facebook: налаштування кабінету й пікселя, аудиторії, тести, оптимізація. Бюджет ви платите напряму в Meta.</p><div class="tags"><span>Налаштування</span><span>A/B-тести</span><span>Оптимізація</span></div></div></div></div>
-        </div>
-        <div class="svc">
-          <button aria-expanded="false"><span class="n">05</span><span class="t">Звітність</span><span class="pm" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="body"><div><div class="inner"><span></span><p>Щотижня бачите, скільки заявок прийшло, по чому і з якого оголошення. Без розмитих «охоплень».</p><div class="tags"><span>UTM-мітки</span><span>Ціна заявки</span><span>Щотижневий звіт</span></div></div></div></div>
+        <div class="tile c7" id="formTile">
+          <form id="leadForm" novalidate>
+            <div class="row2">
+              <label for="f-name">Ваше ім'я<input id="f-name" name="name" autocomplete="name" required placeholder="Олена"></label>
+              <label for="f-biz">Бізнес або проєкт<input id="f-biz" name="business" required placeholder="Онлайн-школа англійської"></label>
+            </div>
+            <div class="row2">
+              <label for="f-link">Instagram або сайт <span class="opt">(необов'язково)</span><input id="f-link" name="link" placeholder="@yourschool"></label>
+              <label for="f-contact">Telegram або телефон<input id="f-contact" name="contact" required placeholder="@username або +380…"></label>
+            </div>
+            <label for="f-service">Що вас цікавить
+              <select id="f-service" name="service">
+                <option>Ще не знаю — потрібен розбір</option>
+                <option>Сайт або лендінг</option>
+                <option>Контент (каруселі, Reels)</option>
+                <option>Рекламні креативи</option>
+                <option>Реклама в Meta</option>
+                <option>Junction під ключ</option>
+              </select>
+            </label>
+            <label for="f-pain">Що зараз найбільше болить <span class="opt">(необов'язково)</span><textarea id="f-pain" name="pain" placeholder="Наприклад: реклама є, а заявок мало"></textarea></label>
+            <input type="hidden" id="f-utm" name="utm">
+            <label class="hp" for="f-website" aria-hidden="true">Не заповнюйте<input id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
+            <button class="btn" type="submit">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></button>
+            <p class="consent">Надсилаючи форму, ви погоджуєтеся з <a href="privacy.html">політикою конфіденційності</a> і з тим, що ми зв'яжемося з вами щодо заявки.</p>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="prices" style="padding-top:0">
+  <section id="process">
     <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">Ціни</p><h2>Скільки це <span class="chip">коштує</span></h2></div>
-        <p>Точну вартість називаємо після безкоштовного розбору, коли зрозуміло обсяг роботи.</p>
-      </div>
-      <div class="prices rv">
-        <div class="price"><h3>Контент</h3><p>8 каруселей на місяць, тексти й дизайн, 1 коло правок</p><div class="sum">від 3 000 ₴<small>на місяць</small></div></div>
-        <div class="price"><h3>Креативи: монтаж</h3><p>5 рекламних креативів із ваших матеріалів + варіації хуків для тесту</p><div class="sum">від 3 800 ₴<small>за пакет</small></div></div>
-        <div class="price"><h3>Креативи зі зйомкою</h3><p>Сценарій, UGC-зйомка й монтаж, 3–5 роликів</p><div class="sum">від 9 000 ₴<small>за пакет</small></div></div>
-        <div class="price"><h3>Лендінг</h3><p>Одна сторінка під ваш офер: форма заявки, піксель, аналітика</p><div class="sum">від 7 000 ₴<small>разово</small></div></div>
-        <div class="price"><h3>Сайт з логікою</h3><p>Кілька сторінок, CRM, сповіщення в Telegram, інтеграції</p><div class="sum">від 15 000 ₴<small>після ТЗ</small></div></div>
-        <div class="price"><h3>Реклама в Meta</h3><p>Налаштування, ведення, оптимізація, звіт щотижня</p><div class="sum">від 6 000 ₴<small>на місяць</small></div></div>
-        <div class="price hot"><h3>Junction під ключ <span class="badge">вигідно</span></h3><p>Контент + рекламні креативи + ведення реклами + звіт. Лендінг для клієнтів комплексу зі знижкою 50%</p><div class="sum">від 10 000 ₴<small>на місяць</small></div></div>
-      </div>
-      <div class="price-rules rv">
-        <div><b>Рекламний бюджет окремо</b>Ви платите його напряму в Meta зі своєї картки. Ми бачимо кожну гривню, але не тримаємо ваші гроші.</div>
-        <div><b>−50% для перших трьох клієнтів</b>В обмін на чесний відгук і дозвіл показати результати в кейсі.</div>
-        <div><b>Розбір безкоштовно</b>Покажемо, що можна покращити, навіть якщо ви вирішите не працювати з нами.</div>
+      <div class="head rv"><h2>Від першої розмови <span class="chip">до заявок</span></h2></div>
+      <div class="bento rv">
+        <div class="tile c3 step"><span class="n">01</span><span class="time">1 день · безкоштовно</span><h3>Розбір</h3><p>Дивимося продукт, Instagram, сайт і рекламу. Показуємо, де губляться клієнти.</p></div>
+        <div class="tile c3 step"><span class="n">02</span><span class="time">2–3 дні</span><h3>Стратегія й офер</h3><p>Аудиторія, болі й пропозиція, від якої складно відмовитися.</p></div>
+        <div class="tile c3 step"><span class="n">03</span><span class="time">до 7 днів</span><h3>Запуск</h3><p>Сайт, креативи й реклама, аналітика, перший тест.</p></div>
+        <div class="tile c3 step dark"><span class="n" style="color:var(--mint)">04</span><span class="time" style="background:#2a2042;color:var(--mint)">щотижня</span><h3>Звіт і покращення</h3><p style="color:#cfc6e3">Вимикаємо те, що не працює, масштабуємо те, що приносить заявки.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="lead" class="lead-sec">
+  <section id="faq">
     <div class="wrap">
-      <div class="side rv">
-        <p class="eyebrow">Безкоштовний розбір</p>
-        <h2>Покажемо, де ви <span class="chip">втрачаєте</span> клієнтів</h2>
-        <p>Залиште заявку, і ми подивимося ваш Instagram, сайт і рекламу. Відповімо протягом дня.</p>
-        <ul class="gets">
-          <li><span>01</span>3 конкретні речі, які варто змінити вже зараз</li>
-          <li><span>02</span>Ідеї креативів і офера саме для вашого бізнесу</li>
-          <li><span>03</span>Чесна оцінка: чи потрібна вам реклама зараз</li>
-        </ul>
-      </div>
-      <form id="leadForm" novalidate class="rv">
-        <div class="row2">
-          <label for="f-name">Ваше ім'я<input id="f-name" name="name" autocomplete="name" required placeholder="Олена"></label>
-          <label for="f-biz">Бізнес або проєкт<input id="f-biz" name="business" required placeholder="Онлайн-школа англійської"></label>
+      <div class="bento rv">
+        <div class="tile c4 violet" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px"><h2 style="font-size:clamp(32px,3.4vw,46px);line-height:1.08">Часті питання</h2><a class="btn mint" href="#lead" data-service="Ще не знаю — потрібен розбір" style="align-self:flex-start">Не знайшли відповідь? Напишіть</a></div>
+        <div class="tile c8 faq">
+          <details><summary>Скільки грошей потрібно на саму рекламу?</summary><p>Для першого тесту зазвичай вистачає невеликого денного бюджету на 5–7 днів. Точну суму підбираємо на розборі під ваш продукт і ціну клієнта. Бюджет ви платите напряму в Meta.</p></details>
+          <details><summary>Коли будуть перші заявки?</summary><p>Перші цифри видно вже за кілька днів тесту. Гарантувати кількість заявок наперед чесно не може ніхто, але щотижня ви бачитимете, що працює, а що ми змінюємо.</p></details>
+          <details><summary>Можна замовити тільки одну послугу?</summary><p>Так. Наприклад, лише лендінг або лише креативи. Комплекс просто вигідніший, бо всі частини працюють разом.</p></details>
+          <details><summary>Як ви рахуєте результат?</summary><p>Ставимо UTM-мітки на кожне оголошення й підключаємо піксель. У звіті бачите кількість заявок, ціну заявки й оголошення, яке їх принесло.</p></details>
+          <details><summary>Ви працюєте лише з онлайн-школами?</summary><p>Ні. Онлайн-освіта — наш основний досвід, але ми працюємо з експертами, послугами й малим бізнесом.</p></details>
         </div>
-        <div class="row2">
-          <label for="f-link">Instagram або сайт <span class="opt">(необов'язково)</span><input id="f-link" name="link" placeholder="@yourschool"></label>
-          <label for="f-contact">Telegram або телефон<input id="f-contact" name="contact" required placeholder="@username або +380…"></label>
-        </div>
-        <label for="f-service">Що вас цікавить
-          <select id="f-service" name="service">
-            <option>Ще не знаю — потрібен розбір</option>
-            <option>Сайт або лендінг</option>
-            <option>Контент (каруселі, Reels)</option>
-            <option>Рекламні креативи</option>
-            <option>Реклама в Meta</option>
-            <option>Junction під ключ</option>
-          </select>
-        </label>
-        <label for="f-pain">Що зараз найбільше болить <span class="opt">(необов'язково)</span><textarea id="f-pain" name="pain" placeholder="Наприклад: реклама є, а заявок мало"></textarea></label>
-        <input type="hidden" id="f-utm" name="utm">
-        <label class="hp" for="f-website" aria-hidden="true">Не заповнюйте<input id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn" type="submit">Отримати безкоштовний розбір <span class="arr" aria-hidden="true">→</span></button>
-        <p class="consent">Надсилаючи форму, ви погоджуєтеся з <a href="privacy.html">політикою конфіденційності</a> і з тим, що ми зв'яжемося з вами щодо заявки.</p>
-        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section id="calc">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">Калькулятор</p><h2>Скільки клієнтів дасть <span class="chip">ваш бюджет?</span></h2></div>
-        <p>Потягніть повзунок і подивіться, як бюджет перетворюється на покази, кліки, заявки й клієнтів.</p>
-      </div>
-      <div class="calc rv">
-        <div>
-          <label for="budget" style="color:var(--muted)">Рекламний бюджет на місяць</label>
-          <div class="budget" id="budgetOut">10 000 ₴</div>
-          <input type="range" id="budget" min="3000" max="60000" step="1000" value="10000" aria-describedby="calcNote">
-          <small id="calcNote">Цифри умовні: CPM 100 ₴, CTR 1%, 10% кліків стають заявками, 20% заявок купують. У кожного бізнесу вони свої — точно порахуємо на розборі.</small>
-          <a class="btn small" href="#lead" style="margin-top:22px">Порахувати для мого бізнесу <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-        <div class="funnel" aria-live="polite">
-          <div class="fstep"><span class="lab">Покази<em>CPM</em></span><span class="fbar"><i style="width:100%"></i></span><span class="val" data-k="imp">100 000</span></div>
-          <div class="fstep"><span class="lab">Кліки<em>CTR</em></span><span class="fbar"><i style="width:60%"></i></span><span class="val" data-k="clk">1 000</span></div>
-          <div class="fstep"><span class="lab">Заявки<em>CPL</em></span><span class="fbar"><i style="width:36%"></i></span><span class="val" data-k="lead">100</span></div>
-          <div class="fstep"><span class="lab">Клієнти<em>CPA</em></span><span class="fbar"><i style="width:20%"></i></span><span class="val" data-k="cli">20</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="process" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">Як працюємо</p><h2>Від першої розмови <span class="chip">до заявок</span></h2></div>
-      </div>
-      <ol class="steps rv">
-        <li><span class="time">1 день · безкоштовно</span><h3>Розбір</h3><p>Дивимося ваш продукт, Instagram, сайт і рекламу. Показуємо, де губляться клієнти.</p></li>
-        <li><span class="time">2–3 дні</span><h3>Стратегія й офер</h3><p>Визначаємо аудиторію, болі й пропозицію, від якої складно відмовитися.</p></li>
-        <li><span class="time">до 7 днів</span><h3>Запуск</h3><p>Готуємо сайт, креативи й рекламу, підключаємо аналітику та запускаємо тест.</p></li>
-        <li><span class="time">щотижня</span><h3>Звіт і покращення</h3><p>Вимикаємо те, що не працює, масштабуємо те, що приносить заявки.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="why" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">Чому Junction</p><h2>Рахуємо <span class="chip v">заявки</span>, а не лайки</h2></div>
-      </div>
-      <div class="why rv">
-        <article><h3>Знаємо, що відбувається після кліку</h3><p>Ми самі працюємо з заявками, тому бачимо, які ліди доходять до оплати, а які ні.</p></article>
-        <article><h3>Усе в одних руках</h3><p>Сайт, креатив і реклама робляться разом, тож обіцянка в рекламі збігається з тим, що людина бачить на сайті.</p></article>
-        <article><h3>Багато варіантів для тесту</h3><p>Робимо кілька версій перших секунд кожного ролика власним інструментом, тож переможця видно швидше й дешевше.</p></article>
-        <article><h3>Прозорі цифри</h3><p>UTM-мітки на кожному оголошенні й щотижневий звіт: ви знаєте, звідки прийшов кожен клієнт.</p></article>
-      </div>
-      <div class="who rv" aria-label="З ким працюємо">
-        <span>Онлайн-школи й курси</span><span>Експерти й викладачі</span><span>Психологи й тренери</span><span>Студії й салони</span><span>Сервіси й послуги</span><span>Магазини</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">Питання</p><h2>Часті <span class="chip">питання</span></h2></div>
-      </div>
-      <div class="faq rv">
-        <details><summary>Скільки грошей потрібно на саму рекламу?</summary><p>Для першого тесту зазвичай вистачає невеликого денного бюджету на 5–7 днів. Точну суму підбираємо на розборі під ваш продукт і ціну клієнта. Бюджет ви платите напряму в Meta.</p></details>
-        <details><summary>Коли будуть перші заявки?</summary><p>Перші цифри видно вже за кілька днів тесту. Гарантувати кількість заявок наперед чесно не може ніхто, але щотижня ви бачитимете, що працює, а що ми змінюємо.</p></details>
-        <details><summary>Можна замовити тільки одну послугу?</summary><p>Так. Наприклад, лише лендінг або лише креативи. Комплекс просто вигідніший, бо всі частини працюють разом.</p></details>
-        <details><summary>Як ви рахуєте результат?</summary><p>Ставимо UTM-мітки на кожне оголошення й підключаємо піксель. У звіті бачите кількість заявок, ціну заявки й оголошення, яке їх принесло.</p></details>
-        <details><summary>Ви працюєте лише з онлайн-школами?</summary><p>Ні. Онлайн-освіта — наш основний досвід, але ми працюємо з експертами, послугами й малим бізнесом.</p></details>
       </div>
     </div>
   </section>
@@ -465,7 +440,7 @@ footer nav a:hover{color:var(--violet)}
       <span>© 2026 Junction Agency · сайти, креативи й реклама, що приводять клієнтів</span>
       <nav aria-label="Контакти">
         <a href="https://www.instagram.com/junction_agency/" target="_blank" rel="noopener">Instagram</a>
-        <a href="#lead">Залишити заявку</a>
+        <a href="#lead" data-service="Ще не знаю — потрібен розбір">Залишити заявку</a>
         <a href="privacy.html">Політика конфіденційності</a>
       </nav>
     </div>
@@ -501,70 +476,82 @@ footer nav a:hover{color:var(--violet)}
   });
 })();
 
-/* ---------- interface: header line, rotating word, services accordion, reveal, calculator, cursor trail ---------- */
+/* ---------- interface ---------- */
 (function () {
+  /* МІСЦЯ НА МІСЯЦЬ: міняй тільки ці два числа, коли береш нового клієнта */
+  var SLOTS_TOTAL = 3, SLOTS_LEFT = 2;
+
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var bar = document.getElementById("topbar");
-  addEventListener("scroll", function () { bar.classList.toggle("scrolled", scrollY > 10); }, { passive: true });
+  // any element with data-service → scroll to the form with that service selected, cursor in "name"
+  function toForm(service) {
+    var sel = document.getElementById("f-service");
+    if (service) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === service) sel.selectedIndex = i;
+    var tile = document.getElementById("formTile");
+    tile.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    setTimeout(function () { document.getElementById("f-name").focus({ preventScroll: true }); tile.classList.remove("flash"); void tile.offsetWidth; tile.classList.add("flash"); }, reduce ? 0 : 550);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-service]");
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    toForm(a.getAttribute("data-service"));
+  }, true);
 
   // rotating word in the headline
-  var words = document.querySelectorAll(".hero .rot span"), wi = 0;
+  var words = document.querySelectorAll(".rot span"), wi = 0;
   if (!reduce && words.length > 1) setInterval(function () {
     words[wi].classList.remove("on"); words[wi].setAttribute("aria-hidden", "true");
     wi = (wi + 1) % words.length;
     words[wi].classList.add("on"); words[wi].removeAttribute("aria-hidden");
   }, 2200);
 
-  // services: one open at a time
-  var items = document.querySelectorAll(".svc");
-  items.forEach(function (it) {
-    it.querySelector("button").addEventListener("click", function () {
-      var was = it.classList.contains("open");
-      items.forEach(function (o) { o.classList.remove("open"); o.querySelector("button").setAttribute("aria-expanded", "false"); });
-      if (!was) { it.classList.add("open"); this.setAttribute("aria-expanded", "true"); }
-    });
+  // live analog clock (Kyiv time)
+  function tick() {
+    var d = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Kyiv" }));
+    var s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    [["hS", s * 6], ["hM", m * 6], ["hH", h * 30]].forEach(function (x) { document.getElementById(x[0]).setAttribute("transform", "rotate(" + x[1] + " 32 32)"); });
+  }
+  tick(); setInterval(tick, 1000);
+
+  // slots + current month name
+  var months = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+  document.getElementById("slotMonth").textContent = months[new Date().getMonth()];
+  var dots = document.getElementById("slotDots"), taken = SLOTS_TOTAL - SLOTS_LEFT;
+  for (var i = 0; i < SLOTS_TOTAL; i++) { var el = document.createElement("i"); if (i < taken) el.className = "taken"; dots.appendChild(el); }
+  var word = SLOTS_LEFT === 1 ? "місце" : (SLOTS_LEFT >= 2 && SLOTS_LEFT <= 4 ? "місця" : "місць");
+  document.getElementById("slotText").textContent = SLOTS_LEFT > 0 ? "Залишилось " + SLOTS_LEFT + " " + word : "Місця закінчились, запис на наступний місяць";
+
+  // before / after slider
+  var rng = document.getElementById("baRange");
+  function ba() { var v = rng.value; document.getElementById("baAfter").style.clipPath = "inset(0 0 0 " + v + "%)"; document.getElementById("baLine").style.left = v + "%"; document.getElementById("baKnob").style.left = v + "%"; }
+  rng.addEventListener("input", ba); ba();
+
+  // video tile: "▶ дивитись" cursor follows the mouse
+  var vt = document.getElementById("vTile"), vc = document.getElementById("vCur");
+  vt.addEventListener("mousemove", function (e) { var r = vt.getBoundingClientRect(); vc.style.left = (e.clientX - r.left) + "px"; vc.style.top = (e.clientY - r.top) + "px"; });
+
+  // service tiles: one open at a time; hero tags open the matching tile
+  var svcs = Array.prototype.slice.call(document.querySelectorAll(".svc"));
+  function openSvc(t, force) {
+    var was = t.classList.contains("open");
+    svcs.forEach(function (o) { o.classList.remove("open"); o.setAttribute("aria-expanded", "false"); });
+    if (!was || force) { t.classList.add("open"); t.setAttribute("aria-expanded", "true"); }
+  }
+  svcs.forEach(function (t) {
+    t.addEventListener("click", function () { openSvc(t); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSvc(t); } });
+  });
+  document.querySelectorAll("[data-open]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); var t = svcs[+a.dataset.open]; t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); openSvc(t, true); });
   });
 
   // reveal on scroll
   var rv = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .1 });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add("in"); });
-
-  // calculator (example numbers)
-  var r = document.getElementById("budget"), out = document.getElementById("budgetOut");
-  var fmt = function (n) { return Math.round(n).toLocaleString("uk-UA").replace(/,/g, " "); };
-  function calc() {
-    var b = +r.value, imp = b / 100 * 1000, clk = imp * 0.01, lead = clk * 0.10, cli = lead * 0.20;
-    out.textContent = fmt(b) + " ₴";
-    r.style.setProperty("--p", ((b - r.min) / (r.max - r.min) * 100) + "%");
-    var v = { imp: imp, clk: clk, lead: lead, cli: cli }, max = 60000 / 100 * 1000;
-    document.querySelectorAll(".fstep .val").forEach(function (el) { el.textContent = fmt(v[el.dataset.k]); });
-    var w = [imp / max, Math.sqrt(clk / (max * .01)), Math.sqrt(lead / (max * .001)) * .8, Math.sqrt(cli / (max * .0002)) * .6];
-    document.querySelectorAll(".fbar i").forEach(function (el, i) { el.style.width = Math.max(6, Math.min(100, w[i] * 100)) + "%"; });
-  }
-  r.addEventListener("input", calc); calc();
-
-  // hero: soft violet/green ribbon that follows the cursor (desktop only)
-  var cv = document.getElementById("trail");
-  if (reduce || !cv || !matchMedia("(pointer:fine)").matches) return;
-  var ctx = cv.getContext("2d"), pts = [], dpr = Math.min(devicePixelRatio || 1, 2), hero = cv.parentNode, W = 0, H = 0;
-  function size() { var b = hero.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  size(); addEventListener("resize", size);
-  hero.addEventListener("pointermove", function (e) { var b = hero.getBoundingClientRect(); pts.push({ x: e.clientX - b.left, y: e.clientY - b.top, a: 1 }); if (pts.length > 40) pts.shift(); });
-  (function loop() {
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 1; i < pts.length; i++) {
-      var p = pts[i], q = pts[i - 1]; p.a *= .955;
-      ctx.strokeStyle = i % 2 ? "rgba(106,31,176," + (p.a * .5) + ")" : "rgba(82,201,143," + (p.a * .6) + ")";
-      ctx.lineWidth = 2 + 16 * p.a; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke();
-    }
-    pts = pts.filter(function (p) { return p.a > .03; });
-    requestAnimationFrame(loop);
-  })();
 })();
 </script>
 </body>
