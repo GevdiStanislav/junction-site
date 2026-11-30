@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:var(--gap)}
 .tile{position:relative;background:var(--tile);border-radius:var(--r);padding:26px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 0 0 rgba(21,13,38,0);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
 @media (hover:hover){
-  a.tile:hover,.svc:hover,.pr:hover{transform:translateY(-5px);box-shadow:0 22px 40px -26px rgba(21,13,38,.4)}
+  .tile:not(.t-flip):not(#formTile):not(.faq):hover{transform:translateY(-6px);box-shadow:0 24px 44px -28px rgba(21,13,38,.45)}
 }
 .tile.hl{box-shadow:0 0 0 3px var(--mint)}
 .dark{background:var(--ink);color:#fff}
@@ -106,6 +106,45 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em}
 .face.front .sum{font-family:var(--display);font-size:46px;line-height:1}
 .face.back{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:15px}
 .face.back b{color:var(--mint)}
+
+
+/* micro-animations inside tiles */
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ring{0%{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 0 rgba(21,13,38,.35)}70%,100%{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 10px rgba(21,13,38,0)}}
+@keyframes popin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:auto;animation:breathe 3.2s var(--ease) infinite}
+.play::before{content:"";margin-left:5px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.t-video .ph{justify-content:space-between}
+.t-video:hover .play{background:rgba(255,255,255,.28)}
+.t-slots .dots i:not(.taken){animation:ring 2.4s var(--ease) infinite}
+.t-slots .dots i:nth-child(3){animation-delay:.6s}
+.t-offer li{opacity:0;animation:popin .8s var(--ease) forwards}
+.t-offer li:nth-child(1){animation-delay:.5s}.t-offer li:nth-child(2){animation-delay:.75s}
+.t-offer .btn .arr{display:inline-block;animation:nudge 2.4s var(--ease) infinite}
+@keyframes nudge{0%,60%,100%{transform:none}75%{transform:translateX(5px)}}
+.tl::after{content:"";position:absolute;left:10px;top:10px;height:3px;width:0;background:var(--violet);transition:width 1.6s var(--ease)}
+.t-7.go .tl::after{width:calc(100% - 20px)}
+.tl div::before{transform:scale(.3);opacity:.3;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+.t-7.go .tl div::before{transform:none;opacity:1}
+.t-7.go .tl div:nth-child(2)::before{transition-delay:.4s}.t-7.go .tl div:nth-child(3)::before{transition-delay:.8s}.t-7.go .tl div:nth-child(4)::before{transition-delay:1.2s}
+.tl div::before{position:relative;z-index:1}
+.t-clock svg{transition:transform .9s var(--ease)}
+.t-clock:hover svg{transform:rotate(-12deg) scale(1.08)}
+.t-price .sum{transition:color .5s var(--ease)}
+.t-price:hover .sum{color:var(--violet)}
+.t-title:hover .chip{background:var(--violet);color:#fff}
+.chip{transition:background .6s var(--ease),color .6s var(--ease)}
+.svc .n,.step .n{display:inline-block;transition:transform .6s var(--ease)}
+.svc:hover .n,.step:hover .n{transform:translateX(6px)}
+.svc .tags span{transition:background .5s var(--ease),color .5s var(--ease)}
+.svc:hover .tags span{background:rgba(255,255,255,.18)}
+.svc:not(.dark):not(.violet):hover .tags span{background:rgba(21,13,38,.07)}
+.rule{transition:transform .7s var(--ease),box-shadow .7s var(--ease),background .5s var(--ease)}
+.rule:hover{background:#fff}
+.pr h3{transition:color .5s var(--ease)}
+.pr:not(.dark):hover h3{color:var(--violet)}
+.big i{display:inline-block;transition:transform .8s var(--ease)}
+.big:hover i{transform:translateY(-14px)}
 
 /* sections */
 section{padding:70px 0 0}
@@ -250,7 +289,7 @@ footer nav a:hover{color:var(--violet)}
         </div>
 
         <a class="tile c3 t-video" href="#lead" data-service="Рекламні креативи" id="vTile" aria-label="Приклад креативу — замовити такі">
-          <div class="ph"><span class="label" style="color:#e8dcff">Креатив</span><b>Ролики, які зупиняють палець</b></div>
+          <div class="ph"><span class="play" aria-hidden="true"></span><span><span class="label" style="color:#e8dcff">Креатив</span><b style="display:block">Ролики, які зупиняють палець</b></span></div>
           <video src="img/creative.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.remove()"></video>
           <span class="cursor" id="vCur">▶ дивитись</span>
         </a>
@@ -269,7 +308,7 @@ footer nav a:hover{color:var(--violet)}
 
         <a class="tile c3 t-price" href="#prices">
           <span class="label">Ціни</span>
-          <div><div class="sum">від 3 000 ₴</div><span>Подивитись пакети →</span></div>
+          <div><div class="sum">від <span id="pNum">3 000</span> ₴</div><span>Подивитись пакети →</span></div>
         </a>
 
         <div class="tile c6 t-7">
@@ -510,6 +549,18 @@ footer nav a:hover{color:var(--violet)}
       setTimeout(function () { t.classList.add("hl"); setTimeout(function () { t.classList.remove("hl"); }, 1600); }, reduce ? 0 : 500);
     });
   });
+
+  // timeline fills and price counts up when they come into view
+  var t7 = document.querySelector(".t-7"), pNum = document.getElementById("pNum"), counted = false;
+  function countUp() {
+    if (counted || reduce) return; counted = true; var t0 = performance.now();
+    (function f(t) { var k = Math.min(1, (t - t0) / 1400), v = Math.round(3000 * (1 - Math.pow(1 - k, 3)) / 100) * 100;
+      pNum.textContent = v.toLocaleString("uk-UA").replace(/\u00a0|\u202f|,/g, " "); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  if ("IntersectionObserver" in window && !reduce) {
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (e.target === t7) t7.classList.add("go"); else countUp(); io2.unobserve(e.target); } }); }, { threshold: .5 });
+    io2.observe(t7); io2.observe(pNum.closest(".tile"));
+  } else t7.classList.add("go");
 
   // reveal on scroll
   var rv = document.querySelectorAll(".rv");
